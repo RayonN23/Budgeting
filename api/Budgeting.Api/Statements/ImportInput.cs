@@ -14,5 +14,5 @@ internal sealed record ImportInput
         .Require(Rows.Count > 0, nameof(Rows), "Choose at least one row")
         .Require(Rows.Count <= MostRows, nameof(Rows), $"Import {MostRows} rows or fewer at a time")
         .Require(Rows.All(row => row.IsUsable(today)), nameof(Rows),
-            "Every row needs a category that fits it and a date that isn't in the future");
+            "Every row needs a category that fits it and a date that isn’t in the future");
 }

@@ -1,6 +1,7 @@
 .chart {
   display: block;
-  min-width: 0;
+  /* The drawing takes the width of its box, and must not keep that box from getting narrower. */
+  contain: inline-size;
   /* As high as the drawing, so nothing moves when the width is known. */
   min-height: 320px;
 }

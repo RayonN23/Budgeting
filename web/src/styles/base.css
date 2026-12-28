@@ -11,6 +11,7 @@ body {
 
 html {
   scroll-padding-top: calc(var(--bar-height) + var(--space-md));
+  scrollbar-color: var(--color-edge) transparent;
   scrollbar-gutter: stable;
 }
 

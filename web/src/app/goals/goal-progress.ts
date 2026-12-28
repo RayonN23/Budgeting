@@ -9,9 +9,13 @@ export interface GoalProgress {
 }
 
 /** Says whether a goal will be met, going by the transfers that are scheduled into its account. */
-export function progressOf(goal: Goal): GoalProgress {
+export function progressOf(goal: Goal, today: string): GoalProgress {
   if (goal.saved >= goal.targetAmount) {
-    return { text: 'You have it all', missingPerMonth: 0 };
+    return { text: 'You have saved all of it', missingPerMonth: 0 };
+  }
+  const left = formatMoney(goal.targetAmount - goal.saved);
+  if (goal.targetDate && goal.targetDate < today) {
+    return { text: `${left} to go, and ${formatDay(goal.targetDate)} has passed`, missingPerMonth: 0 };
   }
   const { neededPerMonth: needed, scheduledPerMonth: scheduled } = goal;
   if (needed !== null) {
@@ -23,7 +27,7 @@ export function progressOf(goal: Goal): GoalProgress {
       missingPerMonth: 0,
     };
   }
-  return { text: `${formatMoney(goal.targetAmount - goal.saved)} to go`, missingPerMonth: 0 };
+  return { text: `${left} to go`, missingPerMonth: 0 };
 }
 
 function towardsDate(goal: Goal, needed: number, scheduled: number): GoalProgress {

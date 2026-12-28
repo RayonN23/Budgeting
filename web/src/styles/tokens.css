@@ -63,7 +63,7 @@
   --z-bar: 200;
 }
 
-@media (max-width: 60rem) {
+@media (max-width: 64rem) {
   :root {
     --gutter: 24px;
   }

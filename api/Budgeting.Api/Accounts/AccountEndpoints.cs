@@ -11,7 +11,7 @@ namespace Budgeting.Api.Accounts;
 internal static class AccountEndpoints
 {
     private const string InUse =
-        "This account has transactions, scheduled items, holdings or a goal. Move or delete those first.";
+        "This account still has transactions, scheduled items, investments, or a goal. Move or delete those first.";
 
     public static void MapAccounts(this IEndpointRouteBuilder api)
     {
@@ -53,7 +53,7 @@ internal static class AccountEndpoints
         }
         FieldErrors errors = input.Check()
             .Require(await FitsWhatItHoldsAsync(id, input.Kind, ledger), nameof(input.Kind),
-                "Remove this account's holdings or goal before changing its type");
+                "Remove this account’s investments or goal before changing its type");
         if (errors.Any)
         {
             return errors.ToResult();
