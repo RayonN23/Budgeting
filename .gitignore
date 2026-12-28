@@ -26,3 +26,15 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# Local data and the built web app
+*.db
+*.db-shm
+*.db-wal
+/api/Budgeting.Api/wwwroot/
