@@ -1,0 +1,151 @@
+<header class="page-head">
+  <div class="page-head__text">
+    <h1>Import a statement</h1>
+    <p>Download your transactions as a CSV file from your bank's site, then choose the file here.</p>
+  </div>
+</header>
+
+@if (result(); as result) {
+  <div class="empty" role="status">
+    <h2>{{ result.added }} {{ result.added === 1 ? 'entry' : 'entries' }} added to {{ accountName() }}</h2>
+    @if (result.alreadyThere === 1) {
+      <p>One was imported before, so it was left out.</p>
+    } @else if (result.alreadyThere) {
+      <p>{{ result.alreadyThere }} were imported before, so they were left out.</p>
+    }
+    <p>
+      If the balance of {{ accountName() }} doesn't match your bank now, open it under Accounts and type in the new one.
+    </p>
+    <div class="page-head__actions">
+      <a class="button" routerLink="/transactions" [queryParams]="{ month: lastMonth() }">See the entries</a>
+      <button type="button" class="button" (click)="startOver()">Import another statement</button>
+    </div>
+  </div>
+} @else if (!accounts.data.value()) {
+  <app-waiting what="Your accounts" [data]="accounts.data" [rows]="2" />
+} @else if (accounts.all().length === 0) {
+  <div class="empty">
+    <p>A statement belongs to an account. Add the account first.</p>
+    <button type="button" class="button" (click)="dialogs.open({ name: 'account' })">Add an account</button>
+  </div>
+} @else {
+  <div class="import__source">
+    <div class="field">
+      <label class="field__label" for="import-account">Account</label>
+      <select id="import-account" (change)="accountId.set($any($event.target).value)">
+        <option value="" disabled [selected]="!accountId()">Choose an account</option>
+        @for (account of accounts.all(); track account.id) {
+          <option [value]="account.id" [selected]="account.id === accountId()">{{ account.name }}</option>
+        }
+      </select>
+    </div>
+    <div class="field">
+      <label class="field__label" for="import-file">CSV file</label>
+      <input id="import-file" type="file" accept=".csv,text/csv" (change)="read($any($event.target).files?.[0])" />
+    </div>
+    @if (sourceAccounts().length > 1) {
+      <div class="field">
+        <label class="field__label" for="import-source">Account in the file</label>
+        <select id="import-source" (change)="sourceAccount.set($any($event.target).value)">
+          @for (name of sourceAccounts(); track name) {
+            <option [value]="name" [selected]="name === preview.value()?.sourceAccount">{{ name }}</option>
+          }
+        </select>
+      </div>
+    }
+  </div>
+
+  @if (problem(); as problem) {
+    <p class="actions__error" role="alert">{{ problem }}</p>
+  }
+
+  @if (rows().length > 0) {
+    <section class="section">
+      <div class="section-head">
+        <h2>{{ summary() }}</h2>
+        <label class="check">
+          <input type="checkbox" [checked]="flipSign()" (change)="flipSign.set($any($event.target).checked)" />
+          <span>Swap money in and money out</span>
+        </label>
+      </div>
+      @if (preview.value()?.skipped; as skipped) {
+        <p class="page-note">
+          {{ skipped === 1 ? 'One line' : skipped + ' lines' }} without a date or an amount that can be read
+          {{ skipped === 1 ? 'is' : 'are' }} not listed.
+        </p>
+      }
+      <table class="table import">
+        <thead>
+          <tr>
+            <th scope="col" class="import__tick">
+              <input
+                type="checkbox"
+                aria-label="Every row"
+                [checked]="chosen().length > 0"
+                [indeterminate]="chosen().length > 0 && chosen().length < choosable()"
+                (change)="chooseAll($any($event.target).checked)"
+              />
+            </th>
+            <th scope="col">Day</th>
+            <th scope="col">What</th>
+            <th scope="col">Category</th>
+            <th scope="col" class="num">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows(); track row.key) {
+            <tr [class.is-left-out]="!row.isChosen">
+              <td class="import__tick">
+                <input
+                  type="checkbox"
+                  [attr.aria-label]="'Import ' + row.description"
+                  [checked]="row.isChosen"
+                  [disabled]="row.status === 'imported'"
+                  (change)="change(row.key, { isChosen: $any($event.target).checked })"
+                />
+              </td>
+              <td class="import__day">{{ row.date | day }}</td>
+              <td class="import__what">
+                {{ row.description }}
+                @if (statusOf(row); as status) {
+                  <span class="table__second">{{ status }}</span>
+                }
+              </td>
+              <td class="import__category">
+                <select
+                  [attr.aria-label]="'Category for ' + row.description"
+                  [disabled]="!row.isChosen"
+                  (change)="change(row.key, { category: $any($event.target).value })"
+                >
+                  @for (category of categoriesFor(row); track category) {
+                    <option [value]="category" [selected]="category === row.category">{{ category }}</option>
+                  }
+                </select>
+              </td>
+              <td class="num import__amount" [class.entries__in]="row.amount > 0">
+                {{ row.amount > 0 ? (row.amount | money: 'change') : (-row.amount | money) }}
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <div class="import__save">
+        <p>{{ chosenSummary() }}</p>
+        <button
+          type="button"
+          class="button button--primary"
+          [disabled]="chosen().length === 0 || isSaving()"
+          (click)="save()"
+        >
+          Add {{ chosen().length }} {{ chosen().length === 1 ? 'entry' : 'entries' }}
+        </button>
+      </div>
+    </section>
+  } @else if (preview.isLoading()) {
+    <div class="skeleton section" role="status" aria-label="Reading the file">
+      @for (row of [1, 2, 3, 4, 5]; track row) {
+        <span class="skeleton__row"></span>
+      }
+    </div>
+  }
+}

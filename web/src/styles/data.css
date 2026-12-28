@@ -1,0 +1,289 @@
+.sheet {
+  padding: var(--space-lg);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sheet);
+  background: var(--color-paper-2);
+}
+
+/* Tables */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  padding: var(--space-xs) var(--space-md) var(--space-xs) 0;
+  border-bottom: 1px solid var(--color-edge);
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-align: start;
+  vertical-align: bottom;
+}
+
+.table td,
+.table tbody th {
+  padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-rule);
+  vertical-align: baseline;
+}
+
+.table tbody th {
+  color: var(--color-ink);
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.table .num {
+  padding-right: 0;
+  padding-left: var(--space-md);
+  text-align: end;
+  white-space: nowrap;
+}
+
+.table .num:first-child {
+  padding-left: 0;
+}
+
+.table__day {
+  white-space: nowrap;
+}
+
+.table__second {
+  display: block;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.table__empty {
+  color: var(--color-muted);
+}
+
+/* Links in a table are ink, because a column of gold ones would shout down the figures. */
+.table__link {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-edge);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.table__link::after {
+  position: absolute;
+  inset: -10px 0;
+  content: '';
+}
+
+.table__link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* A row that opens what it lists. The button names it, and the whole row can be pressed. */
+.table__row--opens {
+  position: relative;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.table__row--opens:hover {
+  background: var(--color-paper-3);
+}
+
+.table__open {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.table__open::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.table__open:focus-visible {
+  outline: none;
+}
+
+.table__open:focus-visible::after {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+/* A final total: one line above it and two below, the way it is written in a ledger. */
+.total > * {
+  font-weight: 600;
+}
+
+.table .total > * {
+  padding-block: var(--space-sm);
+  border-top: 1px solid var(--color-ink);
+  border-bottom: 3px double var(--color-ink);
+  color: var(--color-ink);
+  font-size: inherit;
+  vertical-align: baseline;
+}
+
+/* Tables that follow each other line up. */
+@media (min-width: 40rem) {
+  .table--even {
+    table-layout: fixed;
+  }
+}
+
+.narrow-only {
+  display: none;
+}
+
+/* Figures below each other: the name and the figure on one line, and what it is measured against below */
+
+.figures {
+  border-top: 1px solid var(--color-edge);
+}
+
+.figures__second {
+  margin-top: var(--space-lg);
+}
+
+.figures__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 var(--space-md);
+  padding-block: var(--space-sm);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.figures__value {
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+
+.figures__note {
+  grid-column: 1 / -1;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+/* A bar that starts at zero. Every bar in a list uses the same number of dollars per pixel. */
+
+.meter {
+  position: relative;
+  display: block;
+  height: 8px;
+  background: var(--color-paper-3);
+}
+
+.meter--tall {
+  height: 12px;
+}
+
+.meter__fill {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  background: var(--color-ink-2);
+}
+
+.meter__fill--kept {
+  background: var(--color-accent);
+}
+
+.meter__over {
+  position: absolute;
+  inset-block: 0;
+  background: var(--color-error);
+}
+
+.meter__limit {
+  position: absolute;
+  inset-block: -4px;
+  width: 2px;
+  background: var(--color-ink);
+}
+
+/* What stands in for data */
+
+.notice,
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sheet);
+  background: var(--color-paper-2);
+}
+
+.notice .button {
+  justify-self: start;
+}
+
+.empty p {
+  color: var(--color-ink-2);
+}
+
+/* A quick answer comes before the wait, so the page doesn't flicker. */
+.skeleton {
+  display: grid;
+  gap: var(--space-sm);
+  animation: appear var(--dur-short) var(--ease-out) 150ms both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.skeleton__row {
+  height: 32px;
+  border-radius: var(--radius-control);
+  background: var(--color-paper-3);
+  animation: breathe 1.6s ease-in-out infinite alternate;
+}
+
+.skeleton__row:first-child {
+  width: 40%;
+  height: 40px;
+}
+
+@keyframes breathe {
+  to {
+    opacity: 0.45;
+  }
+}
+
+.is-short {
+  color: var(--color-error);
+}
+
+@media (max-width: 40rem) {
+  .sheet {
+    padding: var(--space-md);
+  }
+
+  .table :is(th, td):not(.num) {
+    padding-right: var(--space-xs);
+  }
+
+  .table .num {
+    padding-left: var(--space-xs);
+  }
+
+  .wide-only {
+    display: none;
+  }
+
+  .narrow-only {
+    display: block;
+  }
+}

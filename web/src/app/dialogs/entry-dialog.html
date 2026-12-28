@@ -1,0 +1,105 @@
+<app-modal #modal [heading]="heading()" [holdsWork]="form().dirty()" (closed)="dialogs.clear()">
+  @if (accounts.data.value() && accounts.all().length === 0) {
+    <p>An entry needs an account to come out of or go into. Add the one you use most first.</p>
+    <div class="actions">
+      <button type="button" class="button" (click)="modal.close()">Cancel</button>
+      <button type="button" class="button button--primary" (click)="dialogs.open({ name: 'account' })">
+        Add an account
+      </button>
+    </div>
+  } @else {
+    <form [formRoot]="form">
+      <app-choice-group legend="Kind of entry" [formField]="form.kind" [choices]="kinds" />
+
+      <div class="form-grid">
+        <app-field label="Amount" [field]="form.amount">
+          <app-number-input [formField]="form.amount" [autofocus]="true" />
+        </app-field>
+        <app-field [label]="labels().name" [optional]="isTransfer()" [field]="form.name">
+          <input type="text" autocomplete="off" [formField]="form.name" />
+        </app-field>
+
+        @if (isTransfer()) {
+          <app-field label="From" [field]="form.accountId">
+            <select [formField]="form.accountId">
+              <option value="">Somewhere not listed</option>
+              @for (account of accounts.all(); track account.id) {
+                <option [value]="account.id">{{ account.name }}</option>
+              }
+            </select>
+          </app-field>
+          <app-field label="To" [field]="form.toAccountId">
+            <select [formField]="form.toAccountId">
+              <option value="">Somewhere not listed</option>
+              @for (account of accounts.all(); track account.id) {
+                <option [value]="account.id">{{ account.name }}</option>
+              }
+            </select>
+          </app-field>
+        } @else {
+          <app-field label="Category" [field]="form.category">
+            <select [formField]="form.category">
+              <option value="" disabled>Choose a category</option>
+              @for (category of categories(); track category) {
+                <option [value]="category">{{ category }}</option>
+              }
+            </select>
+          </app-field>
+          <app-field [label]="labels().account" [field]="form.accountId">
+            <select [formField]="form.accountId">
+              @for (account of accounts.all(); track account.id) {
+                <option [value]="account.id">{{ account.name }}</option>
+              }
+            </select>
+          </app-field>
+        }
+
+        <app-field [label]="repeats() ? 'Next date' : 'Date'" [field]="form.date">
+          <input type="date" [formField]="form.date" />
+        </app-field>
+        @if (!transaction()) {
+          <app-field label="Repeats" [field]="form.repeats">
+            <select [formField]="form.repeats">
+              @for (choice of cadences(); track choice.value) {
+                <option [value]="choice.value">{{ choice.label }}</option>
+              }
+            </select>
+          </app-field>
+        }
+        @if (form.repeats().value() === 'twiceAMonth') {
+          <app-field label="Other day of the month" hint="31 means the last day" [field]="form.secondDay">
+            <select [formField]="form.secondDay">
+              <option value="" disabled>Choose a day</option>
+              @for (day of days; track day) {
+                <option [value]="day">{{ day }}</option>
+              }
+            </select>
+          </app-field>
+        }
+        @if (repeats()) {
+          <app-field label="Last date" [optional]="true" [field]="form.endDate">
+            <input type="date" [formField]="form.endDate" />
+          </app-field>
+        }
+      </div>
+
+      @if (added(); as added) {
+        <p class="form-note" role="status">{{ added }}</p>
+      }
+      <app-form-actions
+        [form]="form"
+        [saveLabel]="isNew() ? 'Save entry' : 'Save changes'"
+        [deleteQuestion]="deleteQuestion()"
+        [problem]="problem()"
+        (cancelled)="modal.close()"
+        (deleted)="remove(list() + '/' + id())"
+      >
+        @if (isNew()) {
+          <button type="button" class="button" [disabled]="form().submitting()" (click)="saveAndAddAnother()">
+            Save and add another
+          </button>
+        }
+      </app-form-actions>
+    </form>
+  }
+</app-modal>

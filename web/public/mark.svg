@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="65 &amp; Me mark">
+  <g fill="#966E24">
+    <path fill-rule="evenodd" d="M16 14.5 A6.5 6.5 0 0 1 22.5 8 H30 V11.6 H22.5 A2.9 2.9 0 0 0 19.6 14.5 V17.4 H25 A5.5 5.5 0 0 1 30.5 22.9 V32.11 L16 29.35 Z M19.6 21 H25 A1.9 1.9 0 0 1 26.9 22.9 V26.6 H19.6 Z"/>
+    <path d="M34 8 H47.5 V11.6 H37.6 V17.4 H42.5 A5.5 5.5 0 0 1 48 22.9 V35.45 L33.5 32.69 V29 H44.4 V22.9 A1.9 1.9 0 0 0 42.5 21 H34 Z"/>
+  </g>
+  <path fill="#2D241E" d="M11 32 L53 40 V56 H11 Z"/>
+</svg>

@@ -1,0 +1,214 @@
+.bar {
+  position: sticky;
+  z-index: var(--z-bar);
+  top: 0;
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-paper-2);
+}
+
+.bar__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  max-width: var(--container);
+  height: var(--bar-height);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.bar__logo {
+  flex: none;
+  margin-right: var(--space-lg);
+}
+
+.bar__logo img {
+  width: auto;
+  height: 32px;
+}
+
+.bar__nav {
+  display: flex;
+  align-self: stretch;
+  margin-right: auto;
+}
+
+.bar__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-sm);
+  color: var(--color-ink-2);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.bar__link:hover {
+  color: var(--color-ink);
+}
+
+.bar__link.is-current {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.bar__link.is-current::after {
+  position: absolute;
+  inset: auto var(--space-sm) -1px;
+  height: 3px;
+  background: var(--color-accent);
+  content: '';
+}
+
+.bar__toggle {
+  display: none;
+}
+
+.skip {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-xs);
+  left: var(--space-xs);
+}
+
+.skip:not(:focus) {
+  clip-path: inset(50%);
+}
+
+/* A panel under a button in the bar */
+
+.menu {
+  position: relative;
+}
+
+.menu__panel {
+  position: absolute;
+  top: calc(100% + var(--space-xs));
+  right: 0;
+  display: grid;
+  gap: var(--space-xs);
+  width: max-content;
+  min-width: 240px;
+  max-width: min(400px, 100vw - 2 * var(--gutter) - var(--control-height));
+  padding: var(--space-md);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sheet);
+  background: var(--color-paper-2);
+  box-shadow: var(--shadow-float);
+}
+
+.menu__panel p {
+  overflow-wrap: anywhere;
+  color: var(--color-ink-2);
+}
+
+/* Pages */
+
+.page {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: var(--space-xl) var(--gutter) var(--space-3xl);
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.page-head__text {
+  display: grid;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.page-head__text p {
+  color: var(--color-ink-2);
+}
+
+.page-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.section {
+  margin-top: var(--space-2xl);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-lg);
+  min-height: var(--control-height);
+  margin-bottom: var(--space-xs);
+}
+
+@media (max-width: 72rem) {
+  .bar__link {
+    padding: 0 var(--space-xs);
+  }
+
+  .bar__link.is-current::after {
+    inset-inline: var(--space-xs);
+  }
+
+  .bar__logo {
+    margin-right: var(--space-sm);
+  }
+}
+
+@media (max-width: 64rem) {
+  .bar__logo {
+    margin-right: auto;
+  }
+
+  .bar__toggle {
+    display: inline-grid;
+  }
+
+  .bar__nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    padding: var(--space-xs) var(--gutter) var(--space-md);
+    border-bottom: 1px solid var(--color-rule);
+    background: var(--color-paper-2);
+    box-shadow: var(--shadow-float);
+  }
+
+  .bar__nav.is-open {
+    display: grid;
+  }
+
+  .bar__link {
+    min-height: 48px;
+    padding: 0 var(--space-sm);
+  }
+
+  .bar__link + .bar__link {
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .bar__link.is-current::after {
+    inset: var(--space-xs) auto var(--space-xs) 0;
+    width: 3px;
+    height: auto;
+  }
+}
+
+@media (max-width: 40rem) {
+  .page {
+    padding-top: var(--space-lg);
+  }
+
+  .section {
+    margin-top: var(--space-xl);
+  }
+}

@@ -1,0 +1,64 @@
+@if (data.value(); as items) {
+  <header class="page-head">
+    <div class="page-head__text">
+      @if (items.length > 0) {
+        <h1 [class.is-short]="left() < 0">
+          {{ left() < 0 ? (-left() | money) + ' a month short' : (left() | money) + ' a month after bills' }}
+        </h1>
+        <p>{{ summary() }}</p>
+      } @else {
+        <h1>Pay and bills</h1>
+        <p>Add what comes back every week, month, or year. The app records it on the day, so you don't have to.</p>
+      }
+    </div>
+  </header>
+
+  @for (group of groups(); track group.kind) {
+    <section class="section">
+      <div class="section-head">
+        <h2>{{ group.name }}</h2>
+        <button type="button" class="button" (click)="group.add()">{{ group.action }}</button>
+      </div>
+      @if (group.items.length > 0) {
+        <table class="table table--even">
+          <thead class="wide-only">
+            <tr>
+              <th scope="col">What</th>
+              <th scope="col">How often</th>
+              <th scope="col">Next</th>
+              <th scope="col" class="num">Each time</th>
+              <th scope="col" class="num">A month</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of group.items; track item.id) {
+              <tr class="table__row--opens">
+                <td>
+                  <button type="button" class="table__open" (click)="dialogs.open({ name: 'recurring', item })">
+                    {{ item.name }}
+                  </button>
+                  <span class="table__second">{{ accountOf(item) }}</span>
+                  <span class="table__second narrow-only">{{ cadenceAndNext(item) }}</span>
+                </td>
+                <td class="wide-only">{{ cadenceOf(item) }}</td>
+                <td class="wide-only">{{ item.nextDate ? (item.nextDate | day: 'weekday') : 'Ended' }}</td>
+                <td class="num">{{ item.amount | money }}</td>
+                <td class="num wide-only">{{ item.perMonth | money }}</td>
+              </tr>
+            }
+          </tbody>
+          <tfoot class="wide-only">
+            <tr class="total">
+              <th scope="row" colspan="4">Total a month</th>
+              <td class="num">{{ group.perMonth | money }}</td>
+            </tr>
+          </tfoot>
+        </table>
+      } @else {
+        <p class="table__empty">{{ group.empty }}</p>
+      }
+    </section>
+  }
+} @else {
+  <app-waiting what="Your pay and bills" [data]="data" [rows]="8" />
+}

@@ -1,0 +1,126 @@
+<header class="page-head">
+  <div class="page-head__text">
+    <div class="month-switch">
+      <a
+        class="icon-button"
+        routerLink="."
+        queryParamsHandling="merge"
+        [queryParams]="{ month: previousMonth() }"
+        [attr.aria-label]="'Go back to ' + (previousMonth() | month)"
+      >
+        <app-icon name="chevron-left" />
+      </a>
+      <h1>{{ shownMonth() | month }}</h1>
+      @if (nextMonth(); as next) {
+        <a
+          class="icon-button"
+          routerLink="."
+          queryParamsHandling="merge"
+          [queryParams]="{ month: next }"
+          [attr.aria-label]="'Go on to ' + (next | month)"
+        >
+          <app-icon name="chevron-right" />
+        </a>
+      }
+    </div>
+    <p aria-live="polite">{{ summary() }}</p>
+  </div>
+  <div class="page-head__actions">
+    <a class="button" routerLink="/import">Import a statement</a>
+  </div>
+</header>
+
+@if (data.value(); as entries) {
+  @if (entries.length > 0) {
+    <div class="filters" role="search">
+      <label class="search">
+        <span class="visually-hidden">Search this month</span>
+        <app-icon name="search" />
+        <input
+          type="search"
+          placeholder="Search this month"
+          [value]="filter().text"
+          (input)="show({ q: $any($event.target).value })"
+        />
+      </label>
+      <select aria-label="Kind" [value]="filter().kind" (change)="show({ kind: $any($event.target).value })">
+        <option value="">All kinds</option>
+        @for (kind of kinds; track kind.value) {
+          <option [value]="kind.value" [selected]="kind.value === filter().kind">{{ kind.label }}</option>
+        }
+      </select>
+      <select
+        aria-label="Category"
+        [value]="filter().category"
+        (change)="show({ category: $any($event.target).value })"
+      >
+        <option value="">All categories</option>
+        @for (category of categories(); track category) {
+          <option [value]="category" [selected]="category === filter().category">{{ category }}</option>
+        }
+      </select>
+      <select aria-label="Account" [value]="filter().account" (change)="show({ account: $any($event.target).value })">
+        <option value="">All accounts</option>
+        @for (account of accounts.all(); track account.id) {
+          <option [value]="account.id" [selected]="account.id === filter().account">{{ account.name }}</option>
+        }
+      </select>
+      @if (isFiltered()) {
+        <button type="button" class="button button--quiet" (click)="clear()">Clear filters</button>
+      }
+    </div>
+
+    <table class="table entries" [attr.aria-label]="'Entries in ' + (shownMonth() | month)">
+      <thead class="wide-only">
+        <tr>
+          <th scope="col">Day</th>
+          <th scope="col">What</th>
+          <th scope="col">Category</th>
+          <th scope="col">Account</th>
+          <th scope="col" class="num">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (entry of shown(); track entry.id) {
+          <tr class="table__row--opens">
+            <td class="entries__day wide-only">
+              <span [class.visually-hidden]="isSameDay($index)">{{ entry.date | day: 'weekday' }}</span>
+            </td>
+            <td class="entries__what">
+              <button
+                type="button"
+                class="table__open"
+                (click)="dialogs.open({ name: 'transaction', transaction: entry })"
+              >
+                {{ entry.description }}
+              </button>
+              <span class="table__second narrow-only">
+                {{ entry.date | day }}, {{ entry.category }}, {{ accountOf(entry) }}
+              </span>
+            </td>
+            <td class="wide-only">{{ entry.category }}</td>
+            <td class="wide-only">{{ accountOf(entry) }}</td>
+            <td class="num" [class.entries__in]="entry.kind === 'income'">
+              {{ entry.amount | money: (entry.kind === 'income' ? 'change' : 'cents') }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (shown().length === 0) {
+      <div class="empty">
+        <p>Nothing in {{ shownMonth() | month }} fits these filters.</p>
+        <button type="button" class="button" (click)="clear()">Clear filters</button>
+      </div>
+    }
+  } @else {
+    <div class="empty">
+      <p>
+        Nothing is recorded in {{ shownMonth() | month }}. Add entries one by one, or import a statement from your bank.
+      </p>
+      <button type="button" class="button" (click)="dialogs.addEntry()">Add an entry</button>
+    </div>
+  }
+} @else {
+  <app-waiting what="Your transactions" [data]="data" [rows]="10" />
+}

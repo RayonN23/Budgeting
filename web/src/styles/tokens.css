@@ -1,0 +1,84 @@
+:root {
+  color-scheme: light;
+
+  /* Gold is money you keep, walnut is money that goes out, and red is only for a problem. */
+  --color-paper: #f8f7f5;
+  --color-paper-2: #fefdfd;
+  --color-paper-3: #f0efea;
+  --color-ink: #2d241e;
+  --color-ink-2: #5a4f47;
+  --color-muted: #6f635a;
+  --color-rule: #e2dfd9;
+  --color-edge: #8f847b;
+  --color-accent: #966e24;
+  --color-accent-ink: #fefdfd;
+  --color-accent-soft: #f3ead9;
+  --color-link: #7a5818;
+  --color-focus: #7a5818;
+  --color-error: #a62b22;
+  --color-error-soft: #faeeec;
+
+  /* The pocket from the logo, and anything else drawn in walnut. */
+  --color-pocket: #2d241e;
+  --color-pocket-hover: #43372f;
+  --color-on-pocket: #f0efea;
+  --color-on-pocket-2: #b9aea3;
+  --color-pocket-rule: #54473d;
+  --color-pocket-accent: #d0a24c;
+  --color-pocket-error: #f0a392;
+
+  --color-shade: rgb(45 36 30 / 0.45);
+  --shadow-float: 0 16px 40px rgb(45 36 30 / 0.2);
+
+  --font-body: 'Barlow', ui-sans-serif, system-ui, sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.2rem;
+  --text-xl: 1.44rem;
+  --text-3xl: 2.074rem;
+
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  --container: 1360px;
+  --gutter: 40px;
+  --bar-height: 64px;
+  --control-height: 40px;
+
+  --radius-control: 4px;
+  --radius-sheet: 6px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 120ms;
+  --dur-short: 200ms;
+
+  --z-bar: 200;
+}
+
+@media (max-width: 60rem) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --gutter: 16px;
+    --text-3xl: 1.728rem;
+  }
+}
+
+/* A finger needs more room than a pointer. */
+@media (pointer: coarse) {
+  :root {
+    --control-height: 44px;
+  }
+}

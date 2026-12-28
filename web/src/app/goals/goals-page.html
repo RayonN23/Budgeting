@@ -1,0 +1,56 @@
+@if (data.value(); as goals) {
+  <header class="page-head">
+    <div class="page-head__text">
+      @if (goals.length > 0) {
+        <h1>{{ saved() | money }} saved for your goals</h1>
+        <p>They come to {{ target() | money }} together.</p>
+      } @else {
+        <h1>Goals</h1>
+      }
+    </div>
+    @if (goals.length > 0) {
+      <div class="page-head__actions">
+        <button type="button" class="button" (click)="dialogs.open({ name: 'goal' })">Add a goal</button>
+      </div>
+    }
+  </header>
+
+  @if (goals.length > 0) {
+    <ul class="goals">
+      @for (goal of rows(); track goal.id) {
+        <li class="goals__item">
+          <div class="goals__head">
+            <h2>
+              <button type="button" class="table__link" (click)="dialogs.open({ name: 'goal', goal })">
+                {{ goal.name }}<span class="visually-hidden">. Change it</span>
+              </button>
+            </h2>
+            <p>
+              <strong>{{ goal.saved | money }}</strong> of {{ goal.targetAmount | money }}
+            </p>
+          </div>
+          <span class="meter meter--tall" aria-hidden="true">
+            <span class="meter__fill meter__fill--kept" [style.width.%]="goal.percent"></span>
+          </span>
+          <div class="goals__foot">
+            <p>{{ goal.progress.text }}.</p>
+            @if (goal.accountId && goal.progress.missingPerMonth > 0) {
+              <button type="button" class="button" (click)="scheduleTransfer(goal, goal.progress.missingPerMonth)">
+                Schedule {{ goal.progress.missingPerMonth | money }} a month
+              </button>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+  } @else {
+    <div class="empty">
+      <p>
+        Name something you are saving for and what it costs. With a date, you also see what to put aside each month.
+      </p>
+      <button type="button" class="button" (click)="dialogs.open({ name: 'goal' })">Add a goal</button>
+    </div>
+  }
+} @else {
+  <app-waiting what="Your goals" [data]="data" />
+}

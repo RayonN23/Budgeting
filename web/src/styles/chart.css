@@ -1,0 +1,120 @@
+.chart {
+  display: block;
+  min-width: 0;
+  /* As high as the drawing, so nothing moves when the width is known. */
+  min-height: 320px;
+}
+
+.chart__plot {
+  position: relative;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.chart__grid {
+  stroke: var(--color-rule);
+}
+
+.chart__grid--zero {
+  stroke: var(--color-edge);
+}
+
+.chart__tick {
+  stroke: var(--color-accent);
+  stroke-dasharray: 2 3;
+}
+
+.chart__label,
+.chart__note {
+  fill: var(--color-muted);
+  font-size: var(--text-xs);
+}
+
+.chart__note {
+  fill: var(--color-ink);
+  font-weight: 500;
+  paint-order: stroke;
+  stroke: var(--color-paper-2);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.chart__line {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.chart__line--short {
+  stroke: var(--color-error);
+}
+
+.chart__area {
+  fill: var(--color-accent);
+  opacity: 0.1;
+}
+
+.chart__area--short {
+  fill: var(--color-error);
+}
+
+.chart__band {
+  fill: var(--color-paper-3);
+}
+
+.chart__mark {
+  fill: var(--color-accent);
+  stroke: var(--color-paper-2);
+  stroke-width: 2;
+}
+
+.chart__mark--bad {
+  fill: var(--color-error);
+}
+
+.chart__cursor {
+  stroke: var(--color-ink-2);
+}
+
+.chart__tip {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  max-width: 260px;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-control);
+  background: var(--color-pocket);
+  color: var(--color-on-pocket);
+  font-size: var(--text-sm);
+  pointer-events: none;
+  translate: var(--space-sm) 0;
+}
+
+.chart__tip strong {
+  font-size: var(--text-md);
+}
+
+.chart__tip--left {
+  translate: calc(-100% - var(--space-sm)) 0;
+}
+
+.chart-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-lg);
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+}
+
+.chart-key li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.chart-key svg {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}

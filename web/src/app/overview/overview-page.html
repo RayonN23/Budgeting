@@ -1,0 +1,34 @@
+@if (data.value(); as overview) {
+  @if (overview.hasAccount) {
+    <header class="page-head">
+      <div class="page-head__text">
+        <h1 [class.is-short]="overview.untilPay.left < 0">{{ answer()?.heading }}</h1>
+        <p>{{ answer()?.detail }}</p>
+      </div>
+    </header>
+  } @else {
+    <header class="page-head">
+      <div class="page-head__text">
+        <h1>Set up in three steps</h1>
+        <p>After these, this page shows what is left until payday.</p>
+      </div>
+    </header>
+  }
+  @if (!isSetUp()) {
+    <app-first-steps [overview]="overview" />
+  }
+  @if (overview.hasAccount) {
+    <div class="overview__ahead">
+      <app-payday-ledger [untilPay]="overview.untilPay" [forecast]="overview.forecast" />
+      <section class="sheet">
+        <app-forecast-chart [forecast]="overview.forecast" [payName]="overview.untilPay.nextPay?.name ?? null" />
+      </section>
+    </div>
+    <div class="overview__month">
+      <section><app-category-spending [categories]="overview.categories" /></section>
+      <section><app-month-figures [overview]="overview" [retirement]="retirement.value()" /></section>
+    </div>
+  }
+} @else {
+  <app-waiting what="The overview" [data]="data" [rows]="8" />
+}

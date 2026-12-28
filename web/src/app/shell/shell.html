@@ -1,0 +1,42 @@
+<button type="button" class="button skip" (click)="main.focus()">Skip to the page</button>
+<header #bar class="bar">
+  <div class="bar__inner">
+    <a class="bar__logo" routerLink="/"><img src="logo.svg" alt="65 & Me" width="83" height="32" /></a>
+    <nav id="pages" class="bar__nav" aria-label="Pages" [class.is-open]="isMenuOpen()">
+      @for (page of pages; track page.path) {
+        <a
+          class="bar__link"
+          [routerLink]="page.path"
+          routerLinkActive="is-current"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="{ exact: page.path === '/' }"
+        >
+          {{ page.name }}
+        </a>
+      }
+    </nav>
+    <button type="button" class="button button--primary" (click)="dialogs.addEntry()">
+      <app-icon name="plus" />Add entry
+    </button>
+    <app-menu label="Your account" icon="user">
+      <p>{{ session.current()?.email }}</p>
+      @if (signOutProblem(); as problem) {
+        <p class="is-short" role="alert">{{ problem }}</p>
+      }
+      <button type="button" class="button" (click)="signOut()">Sign out</button>
+    </app-menu>
+    <button
+      #menuToggle
+      type="button"
+      class="icon-button bar__toggle"
+      aria-label="Pages"
+      aria-controls="pages"
+      [attr.aria-expanded]="isMenuOpen()"
+      (click)="isMenuOpen.set(!isMenuOpen())"
+    >
+      <app-icon [name]="isMenuOpen() ? 'x' : 'menu'" />
+    </button>
+  </div>
+</header>
+<main #main class="page" tabindex="-1"><router-outlet /></main>
+<app-dialog-host />
