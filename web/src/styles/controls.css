@@ -1,0 +1,360 @@
+/* Buttons. A control is 40px high and can be hit in the 44px around it. */
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: var(--control-height);
+  padding: 0 var(--space-md);
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius-control);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-micro) var(--ease-out),
+    border-color var(--dur-micro) var(--ease-out);
+}
+
+.button::after,
+.icon-button::after,
+.text-button::after {
+  position: absolute;
+  inset: -2px 0;
+  content: '';
+}
+
+.button:hover {
+  border-color: var(--color-ink-2);
+  background: var(--color-paper-3);
+}
+
+.button:active {
+  border-color: var(--color-ink);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.button--primary {
+  border-color: var(--color-pocket);
+  background: var(--color-pocket);
+  color: var(--color-on-pocket);
+}
+
+.button--primary:hover {
+  border-color: var(--color-pocket-hover);
+  background: var(--color-pocket-hover);
+}
+
+.button--danger {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.button--danger:hover {
+  border-color: var(--color-error);
+  background: var(--color-error-soft);
+}
+
+.button--quiet {
+  border-color: transparent;
+  background: transparent;
+}
+
+.icon-button {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-ink-2);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.icon-button:hover {
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+}
+
+/* An action inside a line of text or a table cell. */
+.text-button {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-link);
+  font-weight: 500;
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.text-button::after {
+  inset: -10px 0;
+}
+
+.text-button:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Fields */
+
+.field {
+  display: block;
+  min-width: 0;
+}
+
+.field__label {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-2xs);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.field__optional {
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+.field__hint,
+.field__error {
+  margin-top: var(--space-2xs);
+  font-size: var(--text-sm);
+}
+
+.field__hint {
+  color: var(--color-muted);
+}
+
+.field__error {
+  display: flex;
+  gap: var(--space-2xs);
+  color: var(--color-error);
+}
+
+.field__error .icon svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+}
+
+.field input,
+.field select,
+.filters select,
+.import select,
+.search input {
+  width: 100%;
+  min-width: 0;
+  display: block;
+  height: var(--control-height);
+  padding: 0 var(--space-sm);
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius-control);
+  background: var(--color-paper-2);
+}
+
+.field select,
+.filters select,
+.import select {
+  padding-right: var(--space-2xl);
+  appearance: none;
+  background: var(--color-paper-2) url('/chevron-down.svg') no-repeat right var(--space-sm) center;
+  text-overflow: ellipsis;
+}
+
+.field input:hover,
+.field select:hover,
+.filters select:hover,
+.import select:hover,
+.search input:hover {
+  border-color: var(--color-ink-2);
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.filters select:focus-visible,
+.import select:focus-visible,
+.search input:focus-visible {
+  border-color: var(--color-focus);
+  outline: 2px solid var(--color-focus);
+  outline-offset: -1px;
+}
+
+.field [aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.field input:disabled,
+.field select:disabled,
+.import select:disabled {
+  border-color: var(--color-rule);
+  background: var(--color-paper-3);
+  color: var(--color-muted);
+}
+
+.field input[type='file'] {
+  height: auto;
+  padding: 3px;
+}
+
+.field input[type='file']::file-selector-button {
+  height: calc(var(--control-height) - 8px);
+  margin-right: var(--space-sm);
+  padding: 0 var(--space-sm);
+  border: 0;
+  border-radius: 2px;
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+input::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
+.number,
+.search {
+  position: relative;
+  display: block;
+}
+
+.number__unit {
+  position: absolute;
+  inset-block: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+.number__unit:first-child {
+  left: var(--space-sm);
+}
+
+.number__unit:last-child {
+  right: var(--space-sm);
+}
+
+.number .number__unit:first-child + input {
+  padding-left: var(--space-lg);
+}
+
+.search .icon {
+  position: absolute;
+  top: 50%;
+  left: var(--space-sm);
+  color: var(--color-ink-2);
+  pointer-events: none;
+  translate: 0 -50%;
+}
+
+.search input {
+  padding-left: var(--space-2xl);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: var(--control-height);
+  cursor: pointer;
+}
+
+.check input,
+.table input[type='checkbox'] {
+  display: block;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--color-pocket);
+}
+
+/* Two to four choices side by side. The chosen one is marked in gold, like the current page in the bar. */
+
+.choices {
+  display: flex;
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius-control);
+  background: var(--color-paper-2);
+}
+
+.choices__item {
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: calc(var(--control-height) - 2px);
+  padding: 0 var(--space-sm);
+  color: var(--color-ink-2);
+  text-align: center;
+  cursor: pointer;
+}
+
+.choices__item + .choices__item {
+  border-left: 1px solid var(--color-rule);
+}
+
+.choices__item input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choices__item:hover {
+  background: var(--color-paper-3);
+}
+
+.choices__item:has(input:checked) {
+  background: var(--color-paper-3);
+  box-shadow: inset 0 -2px var(--color-accent);
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.choices__item:has(input:focus-visible) {
+  z-index: 1;
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+/* Four choices don't fit beside each other on a phone. */
+@media (max-width: 40rem) {
+  .choices--many {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .choices--many .choices__item:nth-of-type(3) {
+    border-left: 0;
+  }
+
+  .choices--many .choices__item:nth-of-type(n + 3) {
+    border-top: 1px solid var(--color-rule);
+  }
+}

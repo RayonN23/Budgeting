@@ -1,0 +1,48 @@
+<div class="section-head">
+  <h2>Spending this month</h2>
+  <button type="button" class="button" (click)="dialogs.open({ name: 'limit' })">Set a limit</button>
+</div>
+@if (rows().length > 0) {
+  <table class="table spending">
+    <thead>
+      <tr>
+        <th scope="col">Category</th>
+        <th scope="col"><span class="visually-hidden">Spent beside the limit</span></th>
+        <th scope="col" class="num">Spent</th>
+        <th scope="col" class="num">Limit</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.category) {
+        <tr>
+          <th scope="row" class="spending__name">
+            <a class="table__link" routerLink="/transactions" [queryParams]="{ category: row.category }">{{
+              row.category
+            }}</a>
+          </th>
+          <td class="spending__bar">
+            <span class="meter" aria-hidden="true">
+              <span class="meter__fill" [style.width.%]="row.withinLimit"></span>
+              <span class="meter__over" [style.left.%]="row.withinLimit" [style.width.%]="row.overLimit"></span>
+              @if (row.limitAt !== null) {
+                <span class="meter__limit" [style.left.%]="row.limitAt"></span>
+              }
+            </span>
+          </td>
+          <td class="num spending__spent">{{ row.spent | money }}</td>
+          <td class="num spending__limit">
+            <button type="button" class="table__link" (click)="dialogs.open({ name: 'limit', spending: row })">
+              {{ row.limit === null ? 'No limit' : (row.limit | money) }}
+              <span class="visually-hidden">for {{ row.category }}. Change it</span>
+            </button>
+            @if (row.over > 0) {
+              <span class="table__second is-short">{{ row.over | money }} over</span>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+} @else {
+  <p class="table__empty">Nothing spent yet this month</p>
+}

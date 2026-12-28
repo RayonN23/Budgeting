@@ -1,0 +1,69 @@
+<form [formRoot]="form">
+  <div class="section-head"><h2>Your plan</h2></div>
+  <div class="plan">
+    <app-field label="Year you were born" [field]="form.birthYear">
+      <app-number-input kind="year" [formField]="form.birthYear" />
+    </app-field>
+    <app-field label="Retire at" [field]="form.retireAge">
+      <app-number-input kind="count" [formField]="form.retireAge" />
+    </app-field>
+    <app-field
+      class="plan__wide"
+      label="Spending in a year of retirement"
+      hint="In today's dollars, with the income tax you expect to pay"
+      [field]="form.yearlySpending"
+    >
+      <app-number-input [formField]="form.yearlySpending" />
+    </app-field>
+    <app-field
+      class="plan__wide"
+      label="Saving each month until then"
+      [optional]="true"
+      [hint]="contributionHint()"
+      [field]="form.monthlyContribution"
+    >
+      <app-number-input [formField]="form.monthlyContribution" />
+    </app-field>
+    <app-field
+      class="plan__wide"
+      label="CPP and OAS in a year"
+      hint="An average CPP and a full OAS at 65 came to about $19,450 in October 2026"
+      [field]="form.yearlyBenefits"
+    >
+      <app-number-input [formField]="form.yearlyBenefits" />
+    </app-field>
+  </div>
+  <details class="plan__more">
+    <summary>Change the assumptions</summary>
+    <div class="plan">
+      <app-field label="Benefits start at" [field]="form.benefitsFromAge">
+        <app-number-input kind="count" [formField]="form.benefitsFromAge" />
+      </app-field>
+      <app-field label="Plan until age" [field]="form.planToAge">
+        <app-number-input kind="count" [formField]="form.planToAge" />
+      </app-field>
+      <app-field
+        class="plan__wide"
+        label="Return in a year, after fees"
+        hint="4.5% suits about 60% shares and 40% bonds"
+        [field]="form.returnPercent"
+      >
+        <app-number-input kind="percent" [formField]="form.returnPercent" />
+      </app-field>
+      <app-field
+        class="plan__wide"
+        label="Inflation in a year"
+        hint="Canada's planning guideline for 2026 is 2.1%"
+        [field]="form.inflationPercent"
+      >
+        <app-number-input kind="percent" [formField]="form.inflationPercent" />
+      </app-field>
+    </div>
+  </details>
+  @if (form().errors()[0]?.message; as message) {
+    <p class="actions__error" role="alert">{{ message }}</p>
+  }
+  @if (!retirement().plan) {
+    <button type="submit" class="button plan__submit" [disabled]="form().submitting()">Show my estimate</button>
+  }
+</form>

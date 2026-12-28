@@ -1,0 +1,46 @@
+<app-modal #modal [heading]="heading()" [holdsWork]="form().dirty()" (closed)="dialogs.clear()">
+  <form [formRoot]="form">
+    <app-choice-group legend="Kind of account" [formField]="form.kind" [choices]="kinds" />
+
+    <div class="form-grid">
+      <app-field label="Name" [field]="form.name">
+        <input type="text" autocomplete="off" [formField]="form.name" />
+      </app-field>
+      <app-field label="Bank or broker" [optional]="true" [field]="form.institution">
+        <input type="text" autocomplete="off" list="banks" [formField]="form.institution" />
+        <datalist id="banks">
+          @for (bank of banks; track bank) {
+            <option [value]="bank"></option>
+          }
+        </datalist>
+      </app-field>
+      <app-field [label]="balanceText().label" [hint]="balanceText().hint" [field]="form.balance">
+        <app-number-input [formField]="form.balance" />
+      </app-field>
+      @if (holdsSavings()) {
+        <app-field label="Registered as" [field]="form.plan">
+          <select [formField]="form.plan">
+            @for (plan of plans; track plan.value) {
+              <option [value]="plan.value">{{ plan.label }}</option>
+            }
+          </select>
+        </app-field>
+      }
+    </div>
+    @if (holdsSavings()) {
+      <label class="check">
+        <input type="checkbox" [formField]="form.forRetirement" />
+        <span>Count this toward retirement</span>
+      </label>
+    }
+
+    <app-form-actions
+      [form]="form"
+      [saveLabel]="account() ? 'Save changes' : 'Add account'"
+      [deleteQuestion]="account() ? 'Delete this account?' : ''"
+      [problem]="problem()"
+      (cancelled)="modal.close()"
+      (deleted)="remove('/api/accounts/' + account()?.id)"
+    />
+  </form>
+</app-modal>

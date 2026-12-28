@@ -1,0 +1,459 @@
+/* The pocket from the logo. Something is tucked into it, behind an edge with the slant of the logo's. */
+
+.pocket {
+  container-type: inline-size;
+  --color-focus: var(--color-pocket-accent);
+}
+
+.pocket__slip {
+  --drop: calc(100cqw * 8 / 42);
+
+  margin-inline: 5%;
+  padding: var(--space-md) var(--space-md) calc(var(--drop) + var(--space-xs));
+  border-radius: var(--radius-control) var(--radius-control) 0 0;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.pocket__body {
+  --drop: calc(100cqw * 8 / 42);
+
+  margin-top: calc(-1 * var(--drop));
+  padding: calc(var(--drop) + var(--space-xs)) var(--space-lg) var(--space-lg);
+  border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+  background: var(--color-pocket);
+  clip-path: polygon(0 0, 100% var(--drop), 100% 100%, 0 100%);
+  color: var(--color-on-pocket);
+}
+
+.pay-slip {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  font-weight: 500;
+}
+
+.pay-slip__date {
+  display: block;
+  font-weight: 400;
+}
+
+.pay-slip__amount {
+  font-size: var(--text-lg);
+}
+
+.ledger {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ledger th,
+.ledger td {
+  padding: var(--space-2xs) 0;
+  font-weight: 400;
+  text-align: start;
+  vertical-align: baseline;
+}
+
+.ledger td {
+  text-align: end;
+  white-space: nowrap;
+}
+
+.ledger__date {
+  display: inline-block;
+  min-width: 4rem;
+  color: var(--color-on-pocket-2);
+}
+
+.ledger .total > * {
+  padding-block: var(--space-xs);
+  border-top: 1px solid var(--color-on-pocket);
+  border-bottom: 3px double var(--color-on-pocket);
+  font-weight: 600;
+}
+
+.ledger__left {
+  color: var(--color-pocket-accent);
+}
+
+.ledger__left--short {
+  color: var(--color-pocket-error);
+}
+
+.ledger tr:nth-last-child(1) > * {
+  padding-bottom: var(--space-sm);
+}
+
+/* Overview */
+
+.overview__ahead {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: var(--space-lg);
+}
+
+.overview__month {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+  align-items: start;
+  gap: var(--space-2xl);
+  margin-top: var(--space-2xl);
+}
+
+/* Signing in */
+
+.entrance {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-xl);
+  min-height: 100dvh;
+  padding: var(--space-xl) var(--space-md);
+}
+
+.entrance__logo {
+  width: auto;
+  height: 56px;
+}
+
+.entrance__pocket {
+  width: min(400px, 100%);
+}
+
+.entrance__slip {
+  display: grid;
+  gap: var(--space-lg);
+  padding-inline: var(--space-lg);
+  padding-top: var(--space-lg);
+  border: 1px solid var(--color-rule);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  --color-focus: var(--color-link);
+}
+
+.entrance__slip h1 {
+  font-size: var(--text-xl);
+}
+
+.entrance__form {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.entrance__form .button {
+  margin-top: var(--space-xs);
+}
+
+.entrance__other a {
+  color: var(--color-pocket-accent);
+}
+
+/* First steps */
+
+.steps {
+  display: grid;
+  margin-bottom: var(--space-xl);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sheet);
+  background: var(--color-paper-2);
+}
+
+.steps__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.steps__item + .steps__item {
+  border-top: 1px solid var(--color-rule);
+}
+
+.steps__number {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius-control);
+  font-weight: 500;
+}
+
+.steps__text p {
+  color: var(--color-ink-2);
+}
+
+.steps__item.is-done .steps__number {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.steps__item.is-done h2 {
+  color: var(--color-ink-2);
+}
+
+/* Spending by category */
+
+.spending__name {
+  white-space: nowrap;
+}
+
+.spending__bar {
+  width: 100%;
+}
+
+.spending__bar .meter {
+  translate: 0 -2px;
+}
+
+.scroll {
+  max-height: 400px;
+  overflow: auto;
+}
+
+.scroll thead th {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: var(--color-paper-2);
+}
+
+/* Transactions */
+
+.month-switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin-left: calc(-1 * var(--space-sm));
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.filters .search {
+  flex: 1 1 240px;
+}
+
+.filters select {
+  flex: 0 1 180px;
+}
+
+.entries__day {
+  width: 8rem;
+  color: var(--color-ink-2);
+  white-space: nowrap;
+}
+
+.entries__in {
+  font-weight: 500;
+}
+
+/* Importing a statement */
+
+.import__source {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md) var(--space-lg);
+}
+
+.import td {
+  vertical-align: middle;
+}
+
+.import__tick {
+  width: 2.5rem;
+}
+
+.import__day {
+  width: 6rem;
+  white-space: nowrap;
+}
+
+.import__category {
+  width: 16rem;
+}
+
+.is-left-out {
+  color: var(--color-muted);
+}
+
+.import__save {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-lg);
+  padding-block: var(--space-md);
+  border-top: 1px solid var(--color-edge);
+  background: var(--color-paper);
+}
+
+/* Goals */
+
+.goals {
+  border-top: 1px solid var(--color-edge);
+}
+
+.goals__item {
+  display: grid;
+  gap: var(--space-sm);
+  padding-block: var(--space-lg);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.goals__head,
+.goals__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-lg);
+}
+
+.goals__foot {
+  align-items: center;
+  color: var(--color-ink-2);
+}
+
+/* Retirement */
+
+.retirement {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: var(--space-lg);
+}
+
+.retirement__result {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.plan {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.plan__wide {
+  grid-column: 1 / -1;
+}
+
+.plan__more {
+  margin-top: var(--space-md);
+}
+
+.plan__more summary {
+  width: fit-content;
+  padding-block: var(--space-xs);
+  color: var(--color-link);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.plan__more .plan {
+  margin-top: var(--space-xs);
+}
+
+.plan__submit {
+  margin-top: var(--space-md);
+}
+
+/* Investments */
+
+.investments {
+  margin-top: 0;
+}
+
+.investments__account + .investments__account {
+  margin-top: var(--space-xl);
+}
+
+.shares {
+  border-top: 1px solid var(--color-edge);
+}
+
+.shares__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2xs) var(--space-md);
+  padding-block: var(--space-sm);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.shares__item .meter {
+  grid-column: 1 / -1;
+}
+
+.page-note {
+  margin-top: var(--space-md);
+  color: var(--color-muted);
+}
+
+@media (min-width: 40rem) {
+  .entries__what {
+    width: 40%;
+  }
+}
+
+@media (max-width: 64rem) {
+  .overview__ahead,
+  .overview__month,
+  .retirement {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  .import__source {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filters select {
+    flex: 1 1 40%;
+  }
+
+  .steps__item {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding-inline: var(--space-md);
+  }
+
+  .steps__item .button {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .spending thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .spending tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 6.5rem;
+    align-items: baseline;
+    gap: var(--space-2xs) var(--space-md);
+    padding-block: var(--space-sm);
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .spending tbody tr > * {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .spending__spent {
+    grid-area: 1 / 2;
+  }
+}

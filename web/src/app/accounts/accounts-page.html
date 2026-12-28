@@ -1,0 +1,76 @@
+@if (accounts.data.value(); as all) {
+  <header class="page-head">
+    <div class="page-head__text">
+      @if (all.length > 0) {
+        <h1>{{ netWorth() | money }} net worth</h1>
+        @if (owed()) {
+          <p>{{ held() | money }} in your accounts, less {{ owed() | money }} owed on cards.</p>
+        } @else {
+          <p>Everything in your accounts, with nothing owed on cards.</p>
+        }
+      } @else {
+        <h1>Accounts</h1>
+      }
+    </div>
+    @if (all.length > 0) {
+      <div class="page-head__actions">
+        <button type="button" class="button" (click)="dialogs.open({ name: 'account' })">Add an account</button>
+      </div>
+    }
+  </header>
+
+  @if (all.length > 0) {
+    <table class="table accounts">
+      <thead>
+        <tr>
+          <th scope="col">Account</th>
+          <th scope="col" class="wide-only">Kind</th>
+          <th scope="col" class="wide-only">Balance last checked</th>
+          <th scope="col" class="num">Balance</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (account of rows(); track account.id) {
+          <tr class="table__row--opens">
+            <td>
+              <button type="button" class="table__open" (click)="dialogs.open({ name: 'account', account })">
+                {{ account.name }}
+              </button>
+              @if (account.institution) {
+                <span class="table__second">{{ account.institution }}</span>
+              }
+              <span class="table__second narrow-only">{{ kindOf(account) }}</span>
+            </td>
+            <td class="wide-only">
+              {{ kindOf(account) }}
+              @if (account.forRetirement) {
+                <span class="table__second">Counts toward retirement</span>
+              }
+            </td>
+            <td class="wide-only">{{ account.confirmedOn | day }}</td>
+            <td class="num">{{ account.signed | money }}</td>
+          </tr>
+        }
+      </tbody>
+      <tfoot>
+        <tr class="total">
+          <th scope="row">Net worth</th>
+          <td class="wide-only"></td>
+          <td class="wide-only"></td>
+          <td class="num">{{ netWorth() | money }}</td>
+        </tr>
+      </tfoot>
+    </table>
+    <p class="page-note">
+      A balance moves with every entry you add. When it no longer matches your bank, open the account and type in the
+      new one.
+    </p>
+  } @else {
+    <div class="empty">
+      <p>Add the account your pay goes into first. Cards, savings, and investments can follow.</p>
+      <button type="button" class="button" (click)="dialogs.open({ name: 'account' })">Add an account</button>
+    </div>
+  }
+} @else {
+  <app-waiting what="Your accounts" [data]="accounts.data" />
+}

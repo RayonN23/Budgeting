@@ -1,0 +1,131 @@
+@if (data.value(); as holdings) {
+  <header class="page-head">
+    <div class="page-head__text">
+      @if (accounts().length > 0) {
+        <h1>{{ total() | money }} invested</h1>
+        @if (growth(); as growth) {
+          <p>
+            Your holdings are worth
+            {{ growth.gain < 0 ? (-growth.gain | money) + ' less' : (growth.gain | money) + ' more' }} than you paid
+            @if (growth.percent !== null) {
+              , {{ growth.percent | percent: 'change' }}
+            }
+            . {{ priceNote() }}
+          </p>
+        }
+      } @else {
+        <h1>Investments</h1>
+      }
+    </div>
+    @if (accounts().length > 0) {
+      <div class="page-head__actions">
+        @if (holdings.length > 0) {
+          <button type="button" class="button" (click)="dialogs.open({ name: 'prices', holdings })">
+            Update prices
+          </button>
+        }
+        <button type="button" class="button" (click)="dialogs.open({ name: 'holding' })">Add an investment</button>
+      </div>
+    }
+  </header>
+
+  @if (accounts().length > 0) {
+    <div class="overview__month investments">
+      <div>
+        @for (group of groups(); track group.account.id) {
+          <section class="investments__account">
+            <div class="section-head">
+              <h2>{{ group.account.name }}</h2>
+            </div>
+            <table class="table table--even">
+              <thead>
+                <tr>
+                  <th scope="col">Investment</th>
+                  <th scope="col" class="num wide-only">How many</th>
+                  <th scope="col" class="num wide-only">Price</th>
+                  <th scope="col" class="num wide-only">Paid</th>
+                  <th scope="col" class="num">Value</th>
+                  <th scope="col" class="num">Gain</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (holding of group.holdings; track holding.id) {
+                  <tr class="table__row--opens">
+                    <td>
+                      <button type="button" class="table__open" (click)="dialogs.open({ name: 'holding', holding })">
+                        {{ holding.symbol }}
+                      </button>
+                      <span class="table__second">{{ holding.name }}</span>
+                    </td>
+                    <td class="num wide-only">{{ holding.quantity | amount }}</td>
+                    <td class="num wide-only">{{ holding.price | money }}</td>
+                    <td class="num wide-only">{{ holding.bookCost | money }}</td>
+                    <td class="num">{{ holding.value | money }}</td>
+                    <td class="num">
+                      {{ holding.gain | money: 'change' }}
+                      @if (percentOf(holding.gain, holding.bookCost); as percent) {
+                        <span class="table__second">{{ percent | percent: 'change' }}</span>
+                      }
+                    </td>
+                  </tr>
+                }
+                <tr class="table__row--opens">
+                  <td>
+                    <button
+                      type="button"
+                      class="table__open"
+                      (click)="dialogs.open({ name: 'account', account: group.account })"
+                    >
+                      Cash
+                    </button>
+                  </td>
+                  <td class="wide-only"></td>
+                  <td class="wide-only"></td>
+                  <td class="wide-only"></td>
+                  <td class="num">{{ group.account.cash | money }}</td>
+                  <td></td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr class="total">
+                  <th scope="row">Total</th>
+                  <td class="wide-only"></td>
+                  <td class="wide-only"></td>
+                  <td class="wide-only"></td>
+                  <td class="num">{{ group.account.balance | money }}</td>
+                  <td class="num">{{ gainOf(group.holdings) | money: 'change' }}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </section>
+        }
+      </div>
+      <section>
+        <div class="section-head"><h2>Shares of the whole</h2></div>
+        <ul class="shares">
+          @for (share of shares(); track share.name) {
+            <li class="shares__item">
+              <span>{{ share.name }}</span>
+              <span>{{ share.percent | percent }}</span>
+              <span class="meter" aria-hidden="true">
+                <span class="meter__fill meter__fill--kept" [style.width.%]="share.percent"></span>
+              </span>
+            </li>
+          }
+        </ul>
+      </section>
+    </div>
+  } @else {
+    <div class="empty">
+      <p>
+        Add the account that holds them first, such as a TFSA, an RRSP, or an FHSA. Then add each share or fund with
+        what you paid, and this page shows how it is doing.
+      </p>
+      <button type="button" class="button" (click)="dialogs.open({ name: 'account', kind: 'investment' })">
+        Add an investment account
+      </button>
+    </div>
+  }
+} @else {
+  <app-waiting what="Your investments" [data]="data" [rows]="8" />
+}

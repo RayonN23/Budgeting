@@ -1,0 +1,58 @@
+<div class="section-head">
+  <h2>The next {{ forecast().length - 1 }} days</h2>
+  <app-choice-group legend="Show as" [choices]="views" [(value)]="view" />
+</div>
+@if (view() === 'chart') {
+  <ul class="chart-key">
+    @if (lowest(); as lowest) {
+      <li>
+        <svg viewBox="0 0 12 12" aria-hidden="true">
+          <circle class="chart__mark" [class.chart__mark--bad]="lowest.balance < 0" cx="6" cy="6" r="5" />
+        </svg>
+        Lowest point, {{ lowest.balance | money }} on {{ lowest.date | day }}
+      </li>
+    }
+    @if (payName()) {
+      <li>
+        <svg viewBox="0 0 12 12" aria-hidden="true"><line class="chart__tick" x1="6" x2="6" y1="0" y2="12" /></svg>
+        Payday
+      </li>
+    }
+  </ul>
+  <app-line-chart
+    label="Chequing less what is owed on cards, day by day"
+    [isStepped]="true"
+    [points]="points()"
+    [ticks]="ticks()"
+    [marks]="marks()"
+  />
+} @else {
+  <div class="scroll" tabindex="0" role="region" aria-label="Days when money moves">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">Day</th>
+          <th scope="col">What</th>
+          <th scope="col" class="num">Change</th>
+          <th scope="col" class="num">Balance</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (day of busyDays(); track day.date) {
+          @for (item of day.items; track $index) {
+            <tr>
+              <td class="table__day">{{ $first ? (day.date | day) : '' }}</td>
+              <td>{{ item.name }}</td>
+              <td class="num">{{ item.effect | money: 'change' }}</td>
+              <td class="num" [class.is-short]="day.balance < 0">{{ $last ? (day.balance | money) : '' }}</td>
+            </tr>
+          }
+        } @empty {
+          <tr>
+            <td colspan="4" class="table__empty">Nothing is scheduled</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

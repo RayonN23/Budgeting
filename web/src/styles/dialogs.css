@@ -1,0 +1,121 @@
+.modal {
+  width: min(600px, 100% - 2 * var(--space-md));
+  max-width: none;
+  max-height: calc(100dvh - 2 * var(--space-md));
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: var(--radius-sheet);
+  background: var(--color-paper-2);
+  box-shadow: var(--shadow-float);
+  color: var(--color-ink);
+}
+
+.modal[open] {
+  animation: rise var(--dur-short) var(--ease-out);
+}
+
+.modal--wide {
+  width: min(800px, 100% - 2 * var(--space-md));
+}
+
+.modal::backdrop {
+  background: var(--color-shade);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.modal__body {
+  padding: var(--space-lg);
+}
+
+.modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.modal__head h2 {
+  font-size: var(--text-xl);
+}
+
+.modal__head .icon-button {
+  margin: calc(-1 * var(--space-xs)) calc(-1 * var(--space-xs)) calc(-1 * var(--space-xs)) 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin-block: var(--space-md);
+}
+
+.form-grid__wide {
+  grid-column: 1 / -1;
+}
+
+.form-note {
+  color: var(--color-ink-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-xs);
+  margin-top: var(--space-lg);
+}
+
+.actions__delete {
+  margin-inline: calc(-1 * var(--space-md)) auto;
+  color: var(--color-error);
+}
+
+.actions--ask p {
+  margin-right: auto;
+}
+
+.actions__error {
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-control);
+  background: var(--color-error-soft);
+  color: var(--color-error);
+}
+
+@media (max-width: 40rem) {
+  .modal__body {
+    padding: var(--space-md);
+  }
+
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .actions:not(.actions--ask) {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .actions__delete {
+    margin-inline: 0;
+  }
+
+  /* The question goes above its two answers, which share a line. */
+  .actions--ask p {
+    flex: 1 0 100%;
+  }
+
+  .actions--ask .button {
+    flex: 1;
+  }
+}

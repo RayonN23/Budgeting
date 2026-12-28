@@ -1,0 +1,113 @@
+<div
+  class="chart__plot"
+  role="slider"
+  tabindex="0"
+  [attr.aria-label]="label()"
+  aria-valuemin="0"
+  [attr.aria-valuemax]="points().length - 1"
+  [attr.aria-valuenow]="active() ?? 0"
+  [attr.aria-valuetext]="spoken()"
+  (keydown)="move($event)"
+  (pointermove)="follow($event)"
+  (pointerleave)="active.set(null)"
+  (blur)="active.set(null)"
+>
+  <svg [attr.width]="width()" [attr.height]="height" aria-hidden="true">
+    <defs>
+      <clipPath [id]="clipId">
+        <rect x="0" [attr.y]="y().position(0)" [attr.width]="width()" [attr.height]="height" />
+      </clipPath>
+    </defs>
+
+    @if (band(); as band) {
+      <rect
+        class="chart__band"
+        [attr.x]="x().position(band.from)"
+        [attr.y]="plotTop"
+        [attr.width]="x().position(band.to) - x().position(band.from)"
+        [attr.height]="plotBottom - plotTop"
+      />
+    }
+
+    @for (value of rows(); track value) {
+      <line
+        class="chart__grid"
+        [class.chart__grid--zero]="value === 0"
+        [attr.x1]="plotLeft"
+        [attr.x2]="plotRight()"
+        [attr.y1]="y().position(value)"
+        [attr.y2]="y().position(value)"
+      />
+      <text class="chart__label" text-anchor="end" [attr.x]="plotLeft - 8" [attr.y]="y().position(value) + 4">
+        {{ scaleLabel(value) }}
+      </text>
+    }
+
+    @for (tick of placedTicks(); track tick.x) {
+      @if (tick.isStrong) {
+        <line
+          class="chart__tick"
+          [attr.x1]="tick.position"
+          [attr.x2]="tick.position"
+          [attr.y1]="plotTop"
+          [attr.y2]="plotBottom + 6"
+        />
+      }
+      @if (tick.isLabelled) {
+        <text class="chart__label" [attr.text-anchor]="tick.anchor" [attr.x]="tick.position" [attr.y]="plotBottom + 22">
+          {{ tick.label }}
+        </text>
+      }
+    }
+
+    <path class="chart__area" [attr.d]="area()" />
+    <path class="chart__line" [attr.d]="line()" />
+    @if (goesBelowZero()) {
+      <g [attr.clip-path]="'url(#' + clipId + ')'">
+        <path class="chart__area chart__area--short" [attr.d]="area()" />
+        <path class="chart__line chart__line--short" [attr.d]="line()" />
+      </g>
+    }
+
+    @for (mark of placedMarks(); track mark.x) {
+      <circle
+        class="chart__mark"
+        [class.chart__mark--bad]="mark.isBad"
+        [attr.cx]="mark.left"
+        [attr.cy]="mark.top"
+        r="5"
+      />
+      @if (mark.label) {
+        <text class="chart__note" [attr.text-anchor]="mark.anchor" [attr.x]="mark.left" [attr.y]="mark.labelTop">
+          {{ mark.label }}
+        </text>
+      }
+    }
+
+    @if (cursor(); as cursor) {
+      <line
+        class="chart__cursor"
+        [attr.x1]="cursor.left"
+        [attr.x2]="cursor.left"
+        [attr.y1]="plotTop"
+        [attr.y2]="plotBottom"
+      />
+      <circle class="chart__mark" [attr.cx]="cursor.left" [attr.cy]="cursor.top" r="5" />
+    }
+  </svg>
+
+  @if (cursor(); as cursor) {
+    <div
+      class="chart__tip"
+      [class.chart__tip--left]="cursor.isPastMiddle"
+      [style.left.px]="cursor.left"
+      [style.top.px]="plotTop"
+    >
+      <strong>{{ cursor.point.value }}</strong>
+      <span>{{ cursor.point.title }}</span>
+      @for (note of cursor.point.notes; track $index) {
+        <span>{{ note }}</span>
+      }
+    </div>
+  }
+</div>

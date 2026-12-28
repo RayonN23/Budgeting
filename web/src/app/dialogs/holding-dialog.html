@@ -1,0 +1,52 @@
+<app-modal #modal [heading]="heading()" [holdsWork]="form().dirty()" (closed)="dialogs.clear()">
+  @if (accounts.data.value() && investments().length === 0) {
+    <p>Shares and funds sit in an investment account, such as a TFSA or an RRSP. Add the account first.</p>
+    <div class="actions">
+      <button type="button" class="button" (click)="modal.close()">Cancel</button>
+      <button
+        type="button"
+        class="button button--primary"
+        (click)="dialogs.open({ name: 'account', kind: 'investment' })"
+      >
+        Add an account
+      </button>
+    </div>
+  } @else {
+    <form [formRoot]="form">
+      <div class="form-grid">
+        <app-field label="Symbol" hint="As your broker writes it, such as XEQT" [field]="form.symbol">
+          <input type="text" autocomplete="off" autocapitalize="characters" [formField]="form.symbol" />
+        </app-field>
+        <app-field label="Name" [optional]="true" [field]="form.name">
+          <input type="text" autocomplete="off" [formField]="form.name" />
+        </app-field>
+        <app-field label="Account" [field]="form.accountId">
+          <select [formField]="form.accountId">
+            <option value="" disabled>Choose an account</option>
+            @for (account of investments(); track account.id) {
+              <option [value]="account.id">{{ account.name }}</option>
+            }
+          </select>
+        </app-field>
+        <app-field label="How many" [field]="form.quantity">
+          <app-number-input kind="count" [formField]="form.quantity" />
+        </app-field>
+        <app-field label="Price of one" hint="In Canadian dollars" [field]="form.price">
+          <app-number-input [formField]="form.price" />
+        </app-field>
+        <app-field label="Paid in total" hint="Also called the book cost" [field]="form.bookCost">
+          <app-number-input [formField]="form.bookCost" />
+        </app-field>
+      </div>
+
+      <app-form-actions
+        [form]="form"
+        [saveLabel]="holding() ? 'Save changes' : 'Add investment'"
+        [deleteQuestion]="holding() ? 'Delete this investment?' : ''"
+        [problem]="problem()"
+        (cancelled)="modal.close()"
+        (deleted)="remove('/api/holdings/' + holding()?.id)"
+      />
+    </form>
+  }
+</app-modal>

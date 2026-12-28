@@ -1,0 +1,37 @@
+<app-modal #modal [heading]="heading()" [holdsWork]="form().dirty()" (closed)="dialogs.clear()">
+  <form [formRoot]="form">
+    <div class="form-grid">
+      <app-field label="Saving for" [field]="form.name">
+        <input type="text" autocomplete="off" [formField]="form.name" />
+      </app-field>
+      <app-field label="Amount needed" [field]="form.targetAmount">
+        <app-number-input [formField]="form.targetAmount" />
+      </app-field>
+      <app-field label="Needed by" [optional]="true" [field]="form.targetDate">
+        <input type="date" [formField]="form.targetDate" />
+      </app-field>
+      <app-field label="Kept in" [hint]="accountHint()" [field]="form.accountId">
+        <select [formField]="form.accountId">
+          <option value="">I will type in what I have saved</option>
+          @for (account of savings(); track account.id) {
+            <option [value]="account.id">{{ account.name }}</option>
+          }
+        </select>
+      </app-field>
+      @if (!form.accountId().value()) {
+        <app-field label="Saved so far" [field]="form.savedAmount">
+          <app-number-input [formField]="form.savedAmount" />
+        </app-field>
+      }
+    </div>
+
+    <app-form-actions
+      [form]="form"
+      [saveLabel]="goal() ? 'Save changes' : 'Add goal'"
+      [deleteQuestion]="goal() ? 'Delete this goal? The money stays where it is.' : ''"
+      [problem]="problem()"
+      (cancelled)="modal.close()"
+      (deleted)="remove('/api/goals/' + goal()?.id)"
+    />
+  </form>
+</app-modal>

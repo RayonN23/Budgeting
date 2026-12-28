@@ -1,0 +1,76 @@
+@if (data.value(); as retirement) {
+  <header class="page-head">
+    <div class="page-head__text" aria-live="polite">
+      <h1 [class.is-short]="answer()?.isShort">{{ answer()?.heading }}</h1>
+      <p>{{ answer()?.detail }}</p>
+    </div>
+    @if (missingPerMonth(); as missing) {
+      <div class="page-head__actions">
+        <button type="button" class="button" (click)="scheduleSaving(missing)">
+          Schedule {{ missing | money: 'dollars' }} more a month
+        </button>
+      </div>
+    }
+  </header>
+  <div class="retirement">
+    <section class="sheet retirement__plan">
+      <app-plan-form [retirement]="retirement" />
+    </section>
+    <div class="retirement__result">
+      @if (retirement.accountCount === 0) {
+        <div class="notice">
+          <p>
+            No account counts toward retirement yet. Open your TFSA, RRSP, or savings account and tick “Count this
+            toward retirement”.
+          </p>
+          <a class="button" routerLink="/accounts">See your accounts</a>
+        </div>
+      }
+      @if (retirement.projection; as projection) {
+        <section class="sheet">
+          <div class="section-head">
+            <h2>Savings by age</h2>
+            <app-choice-group legend="Show as" [choices]="views" [(value)]="view" />
+          </div>
+          @if (view() === 'chart') {
+            <app-line-chart
+              label="Savings at each age, in today's dollars"
+              [points]="points()"
+              [ticks]="ticks()"
+              [marks]="marks()"
+              [band]="band()"
+            />
+          } @else {
+            <div class="scroll" tabindex="0" role="region" aria-label="Savings at each age">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Age</th>
+                    <th scope="col" class="num">Savings</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (point of projection.points; track point.age) {
+                    <tr>
+                      <td>{{ point.age }}</td>
+                      <td class="num">{{ point.balance | money: 'dollars' }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+          <p class="page-note">
+            An estimate in today's dollars. It assumes the same return every year, and real years go up and down.
+          </p>
+        </section>
+      } @else {
+        <div class="empty">
+          <p>Your savings at every age show here once you fill in the year you were born and what you want to spend.</p>
+        </div>
+      }
+    </div>
+  </div>
+} @else {
+  <app-waiting what="Your retirement plan" [data]="data" [rows]="8" />
+}

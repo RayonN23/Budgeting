@@ -1,0 +1,17 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: custom
+ * idea: "the 65 & Me pocket: pay is a gold slip, and what is left after the bills is what stays in the pocket"
+ * paper: oklch(97.6% 0.003 90) · accent: oklch(56% 0.1 78) · display: Barlow · body: Barlow
+ * nav: top bar, a menu under 60rem · signature: the payday ledger · states: loading, empty, error, full
+ * axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, a budget screen could belong to any bank; the first figure is the money left until payday, with every bill it is made of beside it */
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow/600.css';
+@import './styles/tokens.css';
+@import './styles/base.css';
+@import './styles/controls.css';
+@import './styles/dialogs.css';
+@import './styles/shell.css';
+@import './styles/data.css';
+@import './styles/chart.css';
+@import './styles/pages.css';
