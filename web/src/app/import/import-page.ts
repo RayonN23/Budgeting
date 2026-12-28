@@ -9,6 +9,7 @@ import { formatMoney } from '../core/money';
 import { messageOf, Saving } from '../core/saving';
 import { DayPipe } from '../shared/day-pipe';
 import { MoneyPipe } from '../shared/money-pipe';
+import { Waiting } from '../shared/waiting';
 import { ChosenRow, changeRow, chooseAll, toImport, withFirstChoice } from './import-rows';
 import { decodeStatement } from './statement-text';
 
@@ -23,7 +24,7 @@ const STATUS_TEXTS: Readonly<Record<PreviewRow['status'], string>> = {
 /** Nothing is saved until the user has seen the rows and pressed the button at the end. */
 @Component({
   selector: 'app-import-page',
-  imports: [DayPipe, MoneyPipe, RouterLink],
+  imports: [DayPipe, MoneyPipe, RouterLink, Waiting],
   templateUrl: './import-page.html',
 })
 export class ImportPage {

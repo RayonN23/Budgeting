@@ -8,7 +8,9 @@
 @if (result(); as result) {
   <div class="empty" role="status">
     <h2>{{ result.added }} {{ result.added === 1 ? 'entry' : 'entries' }} added to {{ accountName() }}</h2>
-    @if (result.alreadyThere > 0) {
+    @if (result.alreadyThere === 1) {
+      <p>One was imported before, so it was left out.</p>
+    } @else if (result.alreadyThere) {
       <p>{{ result.alreadyThere }} were imported before, so they were left out.</p>
     }
     <p>
@@ -19,7 +21,9 @@
       <button type="button" class="button" (click)="startOver()">Import another statement</button>
     </div>
   </div>
-} @else if (accounts.data.value() && accounts.all().length === 0) {
+} @else if (!accounts.data.value()) {
+  <app-waiting what="Your accounts" [data]="accounts.data" [rows]="2" />
+} @else if (accounts.all().length === 0) {
   <div class="empty">
     <p>A statement belongs to an account. Add the account first.</p>
     <button type="button" class="button" (click)="dialogs.open({ name: 'account' })">Add an account</button>
@@ -65,7 +69,10 @@
         </label>
       </div>
       @if (preview.value()?.skipped; as skipped) {
-        <p class="page-note">{{ skipped }} lines had no date or amount to read, so they are not listed.</p>
+        <p class="page-note">
+          {{ skipped === 1 ? 'One line' : skipped + ' lines' }} without a date or an amount that can be read
+          {{ skipped === 1 ? 'is' : 'are' }} not listed.
+        </p>
       }
       <table class="table import">
         <thead>

@@ -38,12 +38,7 @@
                     {{ item.name }}
                   </button>
                   <span class="table__second">{{ accountOf(item) }}</span>
-                  <span class="table__second narrow-only">
-                    {{ cadenceOf(item) }}
-                    @if (item.nextDate) {
-                      , next on {{ item.nextDate | day }}
-                    }
-                  </span>
+                  <span class="table__second narrow-only">{{ cadenceAndNext(item) }}</span>
                 </td>
                 <td class="wide-only">{{ cadenceOf(item) }}</td>
                 <td class="wide-only">{{ item.nextDate ? (item.nextDate | day: 'weekday') : 'Ended' }}</td>

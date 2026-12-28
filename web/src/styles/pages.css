@@ -27,14 +27,14 @@
 }
 
 .pay-slip {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-md);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: var(--space-md);
   font-weight: 500;
 }
 
 .pay-slip__date {
-  display: block;
   font-weight: 400;
 }
 
@@ -55,15 +55,16 @@
   vertical-align: baseline;
 }
 
-.ledger td {
-  text-align: end;
+.ledger .ledger__date {
+  width: 4rem;
+  color: var(--color-on-pocket-2);
   white-space: nowrap;
 }
 
-.ledger__date {
-  display: inline-block;
-  min-width: 4rem;
-  color: var(--color-on-pocket-2);
+.ledger .ledger__amount {
+  padding-left: var(--space-md);
+  text-align: end;
+  white-space: nowrap;
 }
 
 .ledger .total > * {

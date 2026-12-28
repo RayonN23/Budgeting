@@ -35,17 +35,17 @@ export class Saving {
   }
 }
 
-/** The message for an error that has no form to show it in. */
-export function messageOf(error: unknown): string {
+/** The message for an error that has no form to show it in. The fallback is for one that explains nothing. */
+export function messageOf(error: unknown, fallback = NOT_SAVED): string {
   if (!(error instanceof HttpErrorResponse)) {
-    return NOT_SAVED;
+    return fallback;
   }
   if (error.status === 0) {
     return NO_ANSWER;
   }
   const problem = error.error as Problem | null;
   const first = Object.values(problem?.errors ?? {})[0]?.[0];
-  return first ?? problem?.title ?? NOT_SAVED;
+  return first ?? problem?.title ?? fallback;
 }
 
 export function messagesFor<T>(form: FieldTree<T>, error: unknown): TreeValidationResult {

@@ -31,8 +31,11 @@ export type DialogRequest =
   | { readonly name: 'prices'; readonly holdings: readonly Holding[] }
   | { readonly name: 'limit'; readonly spending?: CategorySpending };
 
-/** Opens a form over the current page. There is one at a time. */
-@Injectable({ providedIn: 'root' })
+/**
+ * Opens a form over the current page. There is one at a time. The page frame provides it, so a form that was
+ * open when the sign-in ran out isn't there for the next person who signs in.
+ */
+@Injectable()
 export class Dialogs {
   private readonly request = signal<DialogRequest | null>(null);
 

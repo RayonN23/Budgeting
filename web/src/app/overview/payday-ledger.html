@@ -2,10 +2,9 @@
   <div class="pocket__slip">
     @if (untilPay().nextPay; as pay) {
       <p class="pay-slip">
-        <span
-          >{{ pay.name }}<span class="pay-slip__date">{{ pay.date | day: 'long' }}</span></span
-        >
+        <span>{{ pay.name }}</span>
         <span class="pay-slip__amount">{{ pay.amount | money }}</span>
+        <span class="pay-slip__date">{{ pay.date | day: 'long' }}</span>
       </p>
     } @else {
       <p class="pay-slip">
@@ -21,29 +20,27 @@
       </caption>
       <tbody>
         <tr>
-          <th scope="row">Chequing today</th>
-          <td>{{ untilPay().cash | money }}</td>
+          <th scope="row" colspan="2">Chequing today</th>
+          <td class="ledger__amount">{{ untilPay().cash | money }}</td>
         </tr>
         @if (untilPay().cardsOwed) {
           <tr>
-            <th scope="row">Owed on cards</th>
-            <td>{{ -untilPay().cardsOwed | money: 'change' }}</td>
+            <th scope="row" colspan="2">Owed on cards</th>
+            <td class="ledger__amount">{{ -untilPay().cardsOwed | money: 'change' }}</td>
           </tr>
         }
         @for (item of items(); track $index) {
           <tr>
-            <th scope="row">
-              <span class="ledger__date">{{ item.date | day }}</span
-              >{{ item.name }}
-            </th>
-            <td>{{ item.effect | money: 'change' }}</td>
+            <td class="ledger__date">{{ item.date | day }}</td>
+            <th scope="row">{{ item.name }}</th>
+            <td class="ledger__amount">{{ item.effect | money: 'change' }}</td>
           </tr>
         }
       </tbody>
       <tfoot>
         <tr class="total">
-          <th scope="row">{{ untilPay().nextPay ? 'Left until payday' : 'Left' }}</th>
-          <td class="ledger__left" [class.ledger__left--short]="untilPay().left < 0">
+          <th scope="row" colspan="2">{{ untilPay().nextPay ? 'Left until payday' : 'Left' }}</th>
+          <td class="ledger__amount ledger__left" [class.ledger__left--short]="untilPay().left < 0">
             {{ untilPay().left | money }}
           </td>
         </tr>

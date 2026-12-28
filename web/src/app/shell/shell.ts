@@ -4,6 +4,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { distinctUntilChanged, filter, map, skip } from 'rxjs';
 import { Accounts } from '../core/accounts';
 import { Dialogs } from '../core/dialogs';
+import { messageOf } from '../core/saving';
 import { Session } from '../core/session';
 import { DialogHost } from '../dialogs/dialog-host';
 import { Icon } from '../shared/icon';
@@ -23,18 +24,24 @@ const PAGES = [
 @Component({
   selector: 'app-shell',
   imports: [DialogHost, Icon, Menu, RouterLink, RouterLinkActive, RouterOutlet],
-  providers: [Accounts],
+  providers: [Accounts, Dialogs],
   templateUrl: './shell.html',
-  host: { '(keydown.escape)': 'isMenuOpen.set(false)' },
+  host: {
+    '(document:click)': 'closeMenuFromOutside($event)',
+    '(keydown.escape)': 'closeMenu()',
+  },
 })
 export class Shell {
   protected readonly dialogs = inject(Dialogs);
   protected readonly session = inject(Session);
   protected readonly pages = PAGES;
   protected readonly isMenuOpen = signal(false);
+  protected readonly signOutProblem = signal('');
 
   private readonly router = inject(Router);
   private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
+  private readonly bar = viewChild.required<ElementRef<HTMLElement>>('bar');
+  private readonly menuToggle = viewChild.required<ElementRef<HTMLButtonElement>>('menuToggle');
 
   constructor() {
     // The page changes without a load, so focus would stay on the link. A new filter or month keeps it.
@@ -52,8 +59,26 @@ export class Shell {
       });
   }
 
+  protected closeMenu(): void {
+    if (this.isMenuOpen()) {
+      this.isMenuOpen.set(false);
+      this.menuToggle().nativeElement.focus();
+    }
+  }
+
+  protected closeMenuFromOutside(event: MouseEvent): void {
+    if (!this.bar().nativeElement.contains(event.target as Node)) {
+      this.isMenuOpen.set(false);
+    }
+  }
+
   protected async signOut(): Promise<void> {
-    await this.session.signOut();
+    try {
+      await this.session.signOut();
+    } catch (error) {
+      this.signOutProblem.set(messageOf(error, 'You are still signed in. Try again in a moment'));
+      return;
+    }
     await this.router.navigateByUrl('/sign-in');
   }
 }

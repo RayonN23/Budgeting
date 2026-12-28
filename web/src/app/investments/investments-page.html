@@ -3,16 +3,7 @@
     <div class="page-head__text">
       @if (accounts().length > 0) {
         <h1>{{ total() | money }} invested</h1>
-        @if (growth(); as growth) {
-          <p>
-            Your holdings are worth
-            {{ growth.gain < 0 ? (-growth.gain | money) + ' less' : (growth.gain | money) + ' more' }} than you paid
-            @if (growth.percent !== null) {
-              , {{ growth.percent | percent: 'change' }}
-            }
-            . {{ priceNote() }}
-          </p>
-        }
+        <p>{{ summary() }}</p>
       } @else {
         <h1>Investments</h1>
       }

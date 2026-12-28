@@ -231,9 +231,17 @@
   color: var(--color-ink-2);
 }
 
+/* A quick answer comes before the wait, so the page doesn't flicker. */
 .skeleton {
   display: grid;
   gap: var(--space-sm);
+  animation: appear var(--dur-short) var(--ease-out) 150ms both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
 }
 
 .skeleton__row {
@@ -261,6 +269,14 @@
 @media (max-width: 40rem) {
   .sheet {
     padding: var(--space-md);
+  }
+
+  .table :is(th, td):not(.num) {
+    padding-right: var(--space-xs);
+  }
+
+  .table .num {
+    padding-left: var(--space-xs);
   }
 
   .wide-only {

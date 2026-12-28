@@ -5,7 +5,7 @@ import { Transaction } from '../core/api-types';
 import { addMonths, isMonth, monthOf, today } from '../core/dates';
 import { Dialogs } from '../core/dialogs';
 import { ENTRY_KINDS, choicesOf } from '../core/labels';
-import { liveData } from '../core/live-data';
+import { liveData, together } from '../core/live-data';
 import { formatMoney } from '../core/money';
 import { DayPipe } from '../shared/day-pipe';
 import { Icon } from '../shared/icon';
@@ -36,7 +36,10 @@ export class TransactionsPage {
     return isMonth(month) ? month : monthOf(today());
   });
 
-  protected readonly data = liveData<readonly Transaction[]>(() => `/api/transactions?month=${this.shownMonth()}`);
+  protected readonly data = together(
+    liveData<readonly Transaction[]>(() => `/api/transactions?month=${this.shownMonth()}`),
+    this.accounts.data,
+  );
 
   protected readonly previousMonth = computed(() => addMonths(this.shownMonth(), -1));
 

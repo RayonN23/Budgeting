@@ -70,13 +70,7 @@
       }
     </div>
 
-    <table class="table entries">
-      <caption class="visually-hidden">
-        Entries in
-        {{
-          shownMonth() | month
-        }}
-      </caption>
+    <table class="table entries" [attr.aria-label]="'Entries in ' + (shownMonth() | month)">
       <thead class="wide-only">
         <tr>
           <th scope="col">Day</th>

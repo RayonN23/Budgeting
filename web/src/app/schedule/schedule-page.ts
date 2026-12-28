@@ -1,9 +1,10 @@
 import { Component, computed, inject } from '@angular/core';
 import { Accounts } from '../core/accounts';
 import { EntryKind, RecurringItem } from '../core/api-types';
+import { formatDay } from '../core/dates';
 import { Dialogs } from '../core/dialogs';
 import { CADENCES } from '../core/labels';
-import { liveData } from '../core/live-data';
+import { liveData, together } from '../core/live-data';
 import { formatMoney } from '../core/money';
 import { DayPipe } from '../shared/day-pipe';
 import { MoneyPipe } from '../shared/money-pipe';
@@ -17,7 +18,11 @@ import { Waiting } from '../shared/waiting';
 })
 export class SchedulePage {
   protected readonly dialogs = inject(Dialogs);
-  protected readonly data = liveData<readonly RecurringItem[]>(() => '/api/recurring');
+  private readonly accounts = inject(Accounts);
+  protected readonly data = together(
+    liveData<readonly RecurringItem[]>(() => '/api/recurring'),
+    this.accounts.data,
+  );
 
   protected readonly groups = computed(() => [
     {
@@ -61,10 +66,13 @@ export class SchedulePage {
     return `In an average month ${income} comes in, ${bills} goes to bills, and ${savings}.`;
   });
 
-  private readonly accounts = inject(Accounts);
-
   protected cadenceOf(item: RecurringItem): string {
     return CADENCES[item.cadence];
+  }
+
+  protected cadenceAndNext(item: RecurringItem): string {
+    const next = item.nextDate ? `next on ${formatDay(item.nextDate)}` : 'ended';
+    return `${this.cadenceOf(item)}, ${next}`;
   }
 
   protected accountOf(item: RecurringItem): string {

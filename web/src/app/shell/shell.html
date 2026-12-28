@@ -1,5 +1,5 @@
 <button type="button" class="button skip" (click)="main.focus()">Skip to the page</button>
-<header class="bar">
+<header #bar class="bar">
   <div class="bar__inner">
     <a class="bar__logo" routerLink="/"><img src="logo.svg" alt="65 & Me" width="83" height="32" /></a>
     <nav id="pages" class="bar__nav" aria-label="Pages" [class.is-open]="isMenuOpen()">
@@ -20,9 +20,13 @@
     </button>
     <app-menu label="Your account" icon="user">
       <p>{{ session.current()?.email }}</p>
+      @if (signOutProblem(); as problem) {
+        <p class="is-short" role="alert">{{ problem }}</p>
+      }
       <button type="button" class="button" (click)="signOut()">Sign out</button>
     </app-menu>
     <button
+      #menuToggle
       type="button"
       class="icon-button bar__toggle"
       aria-label="Pages"
