@@ -15,9 +15,12 @@ internal static class CategoryNames
     public const string Transport = "Transport";
     public const string Utilities = "Utilities";
     public const string PhoneAndInternet = "Phone and internet";
+    public const string Insurance = "Insurance";
     public const string Health = "Health";
     public const string Shopping = "Shopping";
+    public const string Entertainment = "Entertainment";
     public const string Subscriptions = "Subscriptions";
+    public const string Travel = "Travel";
     public const string BankFees = "Bank fees";
     public const string OtherExpense = "Other";
 
@@ -28,8 +31,8 @@ internal static class CategoryNames
 
     public static IReadOnlyList<string> Expense { get; } =
     [
-        "Housing", Groceries, Dining, Transport, Utilities, PhoneAndInternet, "Insurance", Health, "Childcare",
-        Shopping, "Entertainment", Subscriptions, "Travel", BankFees, OtherExpense,
+        "Housing", Groceries, Dining, Transport, Utilities, PhoneAndInternet, Insurance, Health, "Childcare",
+        Shopping, Entertainment, Subscriptions, Travel, BankFees, OtherExpense,
     ];
 
     public static bool Fits(string? category, EntryKind kind) => kind switch
