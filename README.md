@@ -42,7 +42,7 @@ Run `dotnet run` in `api/Budgeting.Api` and `npm start` in `web`, then open http
 | Format the web app | `web` | `npx prettier --write src` |
 | Change the database | `api` | `dotnet tool restore`, then `dotnet ef migrations add <Name> --project Budgeting.Api --output-dir Data/Migrations` |
 
-The C# build uses the Sonar analyzer and treats every warning as an error. The settings are in `api/Directory.Build.props` and `.editorconfig`.
+The C# build uses the Sonar analyzer and treats every warning as an error. The settings are in `api/Directory.Build.props` and `api/.editorconfig`.
 
 The web app loads styles and scripts only from its own files, which the content security policy in `Startup/PipelineSetup.cs` enforces. Component `styles` and `style="..."` attributes would be blocked, so all styles are in `web/src/styles`.
 
