@@ -1,7 +1,7 @@
 <header class="page-head">
   <div class="page-head__text">
     <h1>Import a statement</h1>
-    <p>Download your transactions as a CSV file from your bank's site, then choose the file here.</p>
+    <p>Download your transactions as a CSV file from your bank’s site, then choose the file here.</p>
   </div>
 </header>
 
@@ -14,7 +14,7 @@
       <p>{{ result.alreadyThere }} were imported before, so they were left out.</p>
     }
     <p>
-      If the balance of {{ accountName() }} doesn't match your bank now, open it under Accounts and type in the new one.
+      If the balance of {{ accountName() }} doesn’t match your bank now, open it under Accounts and type in the new one.
     </p>
     <div class="page-head__actions">
       <a class="button" routerLink="/transactions" [queryParams]="{ month: lastMonth() }">See the entries</a>

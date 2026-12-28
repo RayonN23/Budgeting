@@ -48,5 +48,5 @@ export class InvestmentsPage {
 function worthOf({ gain, percent }: Growth): string {
   const amount = formatMoney(Math.abs(gain));
   const share = percent === null ? '' : ` (${formatPercent(Math.abs(percent))})`;
-  return `Your holdings are worth ${amount}${share} ${gain < 0 ? 'less' : 'more'} than you paid.`;
+  return `Your investments are worth ${amount}${share} ${gain < 0 ? 'less' : 'more'} than you paid.`;
 }

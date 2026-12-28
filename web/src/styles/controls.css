@@ -38,11 +38,6 @@
   border-color: var(--color-ink);
 }
 
-.button:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-
 .button--primary {
   border-color: var(--color-pocket);
   background: var(--color-pocket);
@@ -67,6 +62,13 @@
 .button--quiet {
   border-color: transparent;
   background: transparent;
+}
+
+.button:disabled {
+  border-color: var(--color-rule);
+  background: var(--color-paper-3);
+  color: var(--color-muted);
+  cursor: not-allowed;
 }
 
 .icon-button {
@@ -153,7 +155,7 @@
 .field__error .icon svg {
   width: 16px;
   height: 16px;
-  margin-top: 3px;
+  margin-top: var(--space-2xs);
 }
 
 .field input,
@@ -211,12 +213,11 @@
 }
 
 .field input[type='file'] {
-  height: auto;
-  padding: 3px;
+  padding: var(--space-2xs);
 }
 
 .field input[type='file']::file-selector-button {
-  height: calc(var(--control-height) - 8px);
+  height: calc(var(--control-height) - 10px);
   margin-right: var(--space-sm);
   padding: 0 var(--space-sm);
   border: 0;

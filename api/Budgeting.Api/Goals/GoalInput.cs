@@ -26,7 +26,7 @@ internal sealed record GoalInput
             .RequireText(Name, nameof(Name), TextLimits.Name)
             .RequireAboveZero(TargetAmount, nameof(TargetAmount))
             .RequireZeroOrMore(SavedAmount, nameof(SavedAmount))
-            .Require(await CanSaveInAccountAsync(ledger), nameof(AccountId), "Choose one of your accounts that isn't a credit card")
+            .Require(await CanSaveInAccountAsync(ledger), nameof(AccountId), "Choose one of your accounts that isn’t a credit card")
             .Require(!await IsAccountTakenAsync(ledger, goalId), nameof(AccountId), "Another goal already counts this account");
     }
 

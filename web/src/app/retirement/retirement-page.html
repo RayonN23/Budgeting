@@ -34,7 +34,7 @@
           </div>
           @if (view() === 'chart') {
             <app-line-chart
-              label="Savings at each age, in today's dollars"
+              label="Savings at each age, at today’s prices"
               [points]="points()"
               [ticks]="ticks()"
               [marks]="marks()"
@@ -61,7 +61,7 @@
             </div>
           }
           <p class="page-note">
-            An estimate in today's dollars. It assumes the same return every year, and real years go up and down.
+            An estimate at today’s prices. It assumes the same return every year, and real years go up and down.
           </p>
         </section>
       } @else {

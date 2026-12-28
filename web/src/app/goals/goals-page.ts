@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { Goal } from '../core/api-types';
+import { today } from '../core/dates';
 import { Dialogs } from '../core/dialogs';
 import { liveData } from '../core/live-data';
 import { MoneyPipe } from '../shared/money-pipe';
@@ -19,7 +20,7 @@ export class GoalsPage {
     (this.data.value() ?? []).map((goal) => ({
       ...goal,
       percent: Math.min(100, Math.max(0, (goal.saved / goal.targetAmount) * 100)),
-      progress: progressOf(goal),
+      progress: progressOf(goal, today()),
     })),
   );
 
