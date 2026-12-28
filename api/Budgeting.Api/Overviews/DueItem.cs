@@ -15,7 +15,13 @@ internal sealed record DueItem
 
     public required string Category { get; init; }
 
-    public static DueItem Of(RecurringItem item, DateOnly date)
+    /// <summary>
+    /// What it does to everyday money: above zero when it adds. Paying a card is zero, because the purchases
+    /// were counted when they were made.
+    /// </summary>
+    public required decimal Effect { get; init; }
+
+    public static DueItem Of(RecurringItem item, DateOnly date, decimal effect)
     {
         ArgumentNullException.ThrowIfNull(item);
         return new DueItem
@@ -25,6 +31,7 @@ internal sealed record DueItem
             Amount = item.Amount,
             Kind = item.Kind,
             Category = item.Category,
+            Effect = effect,
         };
     }
 }

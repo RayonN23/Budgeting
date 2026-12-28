@@ -54,7 +54,7 @@ internal sealed class OverviewBuilder
     {
         DueItem? pay = NextPay();
         DateOnly through = pay?.Date.AddDays(-1) ?? _today.AddDays(DaysAheadWithoutPay);
-        List<decimal> effects = [.. UpcomingThrough(through).Select(upcoming => upcoming.Effect)];
+        List<decimal> effects = [.. DueThrough(through).Select(due => due.Effect)];
         return new UntilPay
         {
             Cash = _book.TotalOf(AccountKind.Chequing),
@@ -72,28 +72,29 @@ internal sealed class OverviewBuilder
         .Where(item => item.Kind == EntryKind.Income)
         .OrderByDescending(item => item.Category == CategoryNames.Salary)
         .ThenByDescending(item => item.Amount)
-        .Select(item => item.NextDate(_today.AddDays(1)) is { } date ? DueItem.Of(item, date) : null)
+        .Select(item => item.NextDate(_today.AddDays(1)) is { } date ? DueOn(date, item) : null)
         .FirstOrDefault(due => due is not null);
 
     private List<ForecastDay> Forecast()
     {
-        ILookup<DateOnly, Upcoming> byDate = UpcomingThrough(_today.AddDays(ForecastDays)).ToLookup(upcoming => upcoming.Date);
+        ILookup<DateOnly, DueItem> byDate = DueThrough(_today.AddDays(ForecastDays)).ToLookup(due => due.Date);
         decimal balance = _book.TotalOf(AccountKind.Chequing) - _book.TotalOf(AccountKind.CreditCard);
         List<ForecastDay> days = [new(_today, balance, [])];
         for (int ahead = 1; ahead <= ForecastDays; ahead++)
         {
             DateOnly date = _today.AddDays(ahead);
-            balance += byDate[date].Sum(upcoming => upcoming.Effect);
-            days.Add(new ForecastDay(date, balance, [.. byDate[date].Select(upcoming => DueItem.Of(upcoming.Item, date))]));
+            balance += byDate[date].Sum(due => due.Effect);
+            days.Add(new ForecastDay(date, balance, [.. byDate[date]]));
         }
         return days;
     }
 
     // Anything due today has already been recorded as a transaction, so this starts tomorrow.
-    private IEnumerable<Upcoming> UpcomingThrough(DateOnly through) => _book.Recurring
-        .SelectMany(item => item.DatesBetween(_today.AddDays(1), through)
-            .Select(date => new Upcoming(date, item, item.EffectOn(_everydayAccounts))))
-        .OrderBy(upcoming => upcoming.Date);
+    private IEnumerable<DueItem> DueThrough(DateOnly through) => _book.Recurring
+        .SelectMany(item => item.DatesBetween(_today.AddDays(1), through).Select(date => DueOn(date, item)))
+        .OrderBy(due => due.Date);
+
+    private DueItem DueOn(DateOnly date, RecurringItem item) => DueItem.Of(item, date, item.EffectOn(_everydayAccounts));
 
     private MonthTotals TotalsBetween(DateOnly from, DateOnly to)
     {
@@ -117,6 +118,4 @@ internal sealed class OverviewBuilder
                 category, spent.GetValueOrDefault(category), limits.TryGetValue(category, out decimal limit) ? limit : null))
             .OrderByDescending(spending => spending.Spent)];
     }
-
-    private sealed record Upcoming(DateOnly Date, RecurringItem Item, decimal Effect);
 }

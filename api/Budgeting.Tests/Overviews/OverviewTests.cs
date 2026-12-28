@@ -67,6 +67,17 @@ public sealed class OverviewTests : IDisposable
     }
 
     [Fact]
+    public async Task TheItemsUntilPaydayAddUpToWhatIsLeft()
+    {
+        JsonNode view = await (await UserWithARegularMonthAsync()).GetAsync(Overview);
+
+        List<JsonNode> due = [.. view["forecast"]!.AsArray().Take(10).SelectMany(day => day!["items"]!.AsArray()).OfType<JsonNode>()];
+
+        Assert.Equal(330 - 1700, due.Sum(item => item.Number("effect")));
+        Assert.Equal([-20, 50, -1200, -200, 0], due.Select(item => item.Number("effect")));
+    }
+
+    [Fact]
     public async Task NetWorthAddsHoldingsAndTakesOffCards()
     {
         TestUser user = await UserWithARegularMonthAsync();
